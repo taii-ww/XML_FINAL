@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="DapAnType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="A"/>
+      <xs:enumeration value="B"/>
+      <xs:enumeration value="C"/>
+      <xs:enumeration value="D"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DoKhoType">
+    <xs:restriction base="xs:int">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NoiDungDapAnType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachCauHoi">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CauHoi" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaCauHoi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="CH\d{3}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NoiDung">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="500"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DapAnA" type="NoiDungDapAnType"/>
+              <xs:element name="DapAnB" type="NoiDungDapAnType"/>
+              <xs:element name="DapAnC" type="NoiDungDapAnType"/>
+              <xs:element name="DapAnD" type="NoiDungDapAnType"/>
+              <xs:element name="DapAnDung" type="DapAnType"/>
+              <xs:element name="DoKho" type="DoKhoType"/>
+              <xs:element name="MaMonHoc">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="MH\d{3}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- Khóa chính: MaCauHoi bắt buộc có và không được trùng -->
+    <xs:key name="pkCauHoi">
+      <xs:selector xpath="CauHoi"/>
+      <xs:field xpath="MaCauHoi"/>
+    </xs:key>
+  </xs:element>
+
+</xs:schema>

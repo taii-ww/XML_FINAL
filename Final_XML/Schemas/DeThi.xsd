@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:element name="DanhSachDeThi">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DeThi" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaDeThi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="DT\d{3}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TenDeThi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="200"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MaMonHoc">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="MH\d{3}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NguoiTao">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[A-Za-z0-9_]{3,50}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ThoiGianLamBai">
+                <xs:simpleType>
+                  <xs:restriction base="xs:int">
+                    <xs:minInclusive value="1"/>
+                    <xs:maxInclusive value="600"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NgayTao" type="xs:date"/>
+              <!-- Thứ tự xuất hiện của MaCauHoi chính là ThuTu (1..n) -->
+              <xs:element name="CacCauHoi">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MaCauHoi" maxOccurs="unbounded">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:pattern value="CH\d{3}"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+
+          <!-- Trong cùng một đề, một câu hỏi không được xuất hiện 2 lần -->
+          <xs:unique name="uqCauTrongDe">
+            <xs:selector xpath="CacCauHoi/MaCauHoi"/>
+            <xs:field xpath="."/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- Khóa chính: MaDeThi không được trùng -->
+    <xs:key name="pkDeThi">
+      <xs:selector xpath="DeThi"/>
+      <xs:field xpath="MaDeThi"/>
+    </xs:key>
+  </xs:element>
+
+</xs:schema>

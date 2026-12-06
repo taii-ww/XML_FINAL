@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:element name="DanhSachMonHoc">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MonHoc" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaMonHoc">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="MH\d{3}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TenMonHoc">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MoTa" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- Khóa chính: MaMonHoc không được trùng -->
+    <xs:key name="pkMonHoc">
+      <xs:selector xpath="MonHoc"/>
+      <xs:field xpath="MaMonHoc"/>
+    </xs:key>
+  </xs:element>
+
+</xs:schema>
