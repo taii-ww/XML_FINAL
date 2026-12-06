@@ -1,67 +1,62 @@
-# TaskAssignment.md — Phân công công việc chi tiết
+# TaskAssignment.md — Kế hoạch công việc chi tiết (Cá nhân)
 
 * **Dự án:** Quản lý đề thi trắc nghiệm (Exam Bank) — Môn Công nghệ XML
-* **Nhóm:** 3 người — Tài, Thiết, Vinh
+* **Thực hiện:** Cá nhân (1 người — **Tài**)
 * **Thời gian:** 7 tuần
 * **Tài liệu gốc:** `ProjectBackground.md` **v2.2** (mọi tham chiếu "Phần 6.x" bên dưới theo bản v2.2)
-* **Nguyên tắc:** Mỗi người có việc ở mọi giai đoạn. Task nào cũng có Definition of Done (DoD) rõ ràng.
+* **Nguyên tắc:** Tự thực hiện toàn bộ dự án theo từng giai đoạn. Task nào cũng có Definition of Done (DoD) rõ ràng.
 
-> **THAY ĐỔI SO VỚI v1.0 (khối lượng và số task của từng người giữ nguyên: Tài 18 / Thiết 11 / Vinh 10 / chung 8):**
-> 1. Đồng bộ với `ProjectBackground` v2.2: thẻ nested là `<CacCauHoi>`, XSD có `xs:key`/`xs:unique`, mật khẩu SHA-256, XSLT dùng `document()`, FK chéo "câu hỏi cùng môn với đề", quy tắc chặn xóa. Đánh số lại: XML = 6.1–6.4, XSD = 6.5–6.8, XSLT = 6.9.
-> 2. **Sửa mâu thuẫn phụ thuộc:** form Đăng nhập (T-C02) cần `Login()` nên `NguoiDungDAL` (T-A11) được đưa lên **tuần 2**; `T-A05` (tạo solution) lùi lên cuối tuần 1 để nhường chỗ.
-> 3. **Sửa mâu thuẫn phụ thuộc:** form Xem đề (T-B06, tuần 4) không còn phụ thuộc xuất PDF (T-A15, tuần 6); nút PDF được gắn sau khi T-A15 xong.
-> 4. `T-A14` đổi cách làm: validation đặt trong lớp DAL (một chỗ) thay vì sửa lần lượt từng form.
-> 5. **Chia nhỏ việc viết báo cáo** thành mốc nháp (tuần 4–5) và mốc hoàn chỉnh (tuần 7) cho T-A18, T-B11, T-C10, thay vì dồn hết vào tuần 7.
-> 6. Bổ sung các phần còn thiếu trong task cũ: lớp `Session`, thư mục `Models/`, *Copy to Output Directory*, `xs:key`/`xs:unique`, XSLT `document()`, XPath, giới hạn mã 999, `Log.xsd`.
+> **THAY ĐỔI SO VỚI v1.1 (chuyển sang làm cá nhân 1 người — giữ nguyên toàn bộ nội dung kỹ thuật, cấu trúc dữ liệu, chức năng và checklist):**
+> 1. Gộp toàn bộ các task từ nhóm 3 người sang 1 người thực hiện xuyên suốt 7 tuần; loại bỏ các thủ tục họp nhóm, review chéo, Pull Request và phân chia task giữa các thành viên.
+> 2. Giữ nguyên toàn bộ nội dung kỹ thuật đồng bộ với `ProjectBackground` v2.2: thẻ nested `<CacCauHoi>`, XSD có `xs:key`/`xs:unique`, mật khẩu SHA-256, XSLT dùng `document()`, FK chéo "câu hỏi cùng môn với đề", quy tắc chặn xóa. Đánh số: XML = 6.1–6.4, XSD = 6.5–6.8, XSLT = 6.9.
+> 3. Giữ nguyên thứ tự phụ thuộc đã tối ưu: `NguoiDungDAL` (T-A11) làm ở **tuần 2** trước form Đăng nhập (T-C02); `T-A05` (tạo solution) làm ở cuối tuần 1.
+> 4. Form Xem đề (T-B06, tuần 4) không phụ thuộc xuất PDF (T-A15, tuần 6); nút PDF được gắn sau khi T-A15 xong.
+> 5. Validation đặt trong lớp DAL (`T-A14`) ở một chỗ duy nhất thay vì sửa lần lượt từng form.
+> 6. Chia nhỏ việc viết báo cáo thành mốc nháp (tuần 4–5) và mốc hoàn chỉnh (tuần 7) cho T-A18, T-B11, T-C10, thay vì dồn hết vào tuần 7.
 
 ---
 
 ## 📑 MỤC LỤC
 
-1. [Tổng quan phân công](#1-tổng-quan-phân-công)
-2. [Task của Tài](#2-task-của-tài)
-3. [Task của Thiết](#3-task-của-thiết)
-4. [Task của Vinh](#4-task-của-vinh)
-5. [Task chung (cả 3 người)](#5-task-chung-cả-3-người)
+1. [Tổng quan công việc](#1-tổng-quan-công-việc)
+2. [Nhóm task Tầng dữ liệu, Logic & Tích hợp (T-A)](#2-nhóm-task-tầng-dữ-liệu-logic--tích-hợp-t-a)
+3. [Nhóm task XSLT, Hiển thị & Xuất file (T-B)](#3-nhóm-task-xslt-hiển-thị--xuất-file-t-b)
+4. [Nhóm task Giao diện (UI/UX), CRUD & Kiểm thử (T-C)](#4-nhóm-task-giao-diện-uiux-crud--kiểm-thử-t-c)
+5. [Các mốc kiểm thử & Hoàn thiện tổng thể (T-D)](#5-các-mốc-kiểm-thử--hoàn-thiện-tổng-thể-t-d)
 6. [Timeline & Deadline](#6-timeline--deadline)
-7. [Quy ước làm việc nhóm](#7-quy-ước-làm-việc-nhóm)
+7. [Quy ước làm việc cá nhân](#7-quy-ước-làm-việc-cá-nhân)
 8. [Checklist nghiệm thu cuối dự án](#8-checklist-nghiệm-thu-cuối-dự-án)
 
 ---
 
-## 1. TỔNG QUAN PHÂN CÔNG
+## 1. TỔNG QUAN CÔNG VIỆC
 
-| Thành viên | Vai trò chính | Số task chính | Số task phụ | Khối lượng | Độ khó |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Tài** | Data Layer + Logic + Integration + Báo cáo chính | 18 | 6 | ~45% | ⭐⭐⭐⭐⭐ |
-| **Thiết** | XSLT + Hiển thị + Xuất file + Hỗ trợ báo cáo | 11 | 6 | ~30% | ⭐⭐⭐ |
-| **Vinh** | UI/UX + CRUD Forms + Phân quyền + Test | 10 | 6 | ~25% | ⭐⭐⭐ |
+| Mảng công việc | Phạm vi chính | Số task | Mức độ ưu tiên / Độ khó |
+| :--- | :--- | :---: | :---: |
+| **T-A (Tầng dữ liệu & Logic)** | XML, XSD, DAL, validation, tạo đề, tích hợp, báo cáo Chương 1–2 | 18 | ⭐⭐⭐⭐⭐ |
+| **T-B (XSLT & Hiển thị)** | Sơ đồ, XSLT, WebBrowser, xuất HTML, form Tạo/Xem đề, đổi mật khẩu, thống kê, báo cáo XSLT | 11 | ⭐⭐⭐ |
+| **T-C (UI/UX & Kiểm thử)** | Wireframe, form đăng nhập/main/CRUD, tìm kiếm, phân quyền UI, test case, báo cáo Chương 3 | 10 | ⭐⭐⭐ |
+| **T-D (Kiểm thử & Đóng gói)** | Rà soát theo tuần, test tích hợp, test end-to-end, test máy sạch, kết luận, đóng gói `.zip` | 8 | ⭐⭐⭐ |
 
-### Nguyên tắc phân công
-* **Tài** giữ các task "xương sống": XML, XSD, DAL, validation, tạo đề, tích hợp, báo cáo phần khó.
-* **Thiết** giữ các task "hiển thị": XSLT, WebBrowser, xuất HTML, form xem đề, đổi mật khẩu, thống kê.
-* **Vinh** giữ các task "giao diện": wireframe, form đăng nhập/main/CRUD, tìm kiếm, phân quyền UI, test case.
-* **Task chung** (họp, test tích hợp, viết kết luận) chia đều.
-
-### Quy tắc phối hợp (để tránh chờ nhau)
-* Người làm **form** không cần đợi DAL xong mới bắt đầu: dựng giao diện trước bằng dữ liệu giả (hard-code `List<...>` tạm), rồi nối DAL khi Tài báo xong.
-* Người làm **DAL/Helper** phải gửi vào group chat ngay khi merge, kèm 2–3 dòng ví dụ gọi hàm.
-* Hợp đồng giữa các lớp (tên hàm, kiểu trả về) nằm trong mô tả task; muốn đổi chữ ký hàm phải báo trong group trước.
+### Nguyên tắc thực hiện (1 người)
+* Làm cuốn chiếu từ dưới lên (**Data/XSD $\rightarrow$ Helper/DAL $\rightarrow$ UI $\rightarrow$ Validation/Phân quyền $\rightarrow$ Báo cáo**), đảm bảo các task blocker luôn xong đúng hạn để không tự làm nghẽn tiến độ của chính mình.
+* Khi dựng **form**, có thể dựng giao diện trước bằng dữ liệu giả (hard-code `List<...>` tạm) nếu muốn tách bạch việc thiết kế UI và code logic, rồi nối DAL ngay sau khi viết xong.
+* Giữ đồng bộ chữ ký hàm (tên hàm, kiểu trả về) giữa lớp DAL/Helper và Form theo mô tả trong từng task.
 
 ---
 
-## 2. TASK CỦA TÀI
+## 2. NHÓM TASK TẦNG DỮ LIỆU, LOGIC & TÍCH HỢP (T-A)
 
 ### 🔴 T-A01: Rà soát và chốt tài liệu ProjectBackground.md v2.2
-* **Mô tả:** Bản v2.2 đã được cập nhật (ngày chốt 20/11/2026, thẻ `<CacCauHoi>`, `xs:key`/`xs:unique`, SHA-256, XSLT `document()`, 3 thành viên). Việc cần làm: đọc kỹ toàn bộ, đối chiếu với `TaskAssignment.md`, ghi lại các điểm còn mâu thuẫn (nếu có) rồi chốt. Commit vào repo (`Docs/ProjectBackground.md`) làm nguồn tham chiếu duy nhất.
+* **Mô tả:** Bản v2.2 đã được cập nhật (ngày chốt 20/11/2026, thẻ `<CacCauHoi>`, `xs:key`/`xs:unique`, SHA-256, XSLT `document()`). Việc cần làm: đọc kỹ toàn bộ, đối chiếu với `TaskAssignment.md`, ghi lại các điểm còn mâu thuẫn (nếu có) rồi chốt. Commit vào repo (`Docs/ProjectBackground.md`) làm nguồn tham chiếu duy nhất.
 * **Input:** `ProjectBackground.md` v2.2.
-* **Output:** File đã chốt trong repo; danh sách điểm cần sửa (nếu có) gửi cả nhóm.
-* **DoD:** Không còn chỗ nào mâu thuẫn giữa hai file về tên thẻ, đánh số mục, số thành viên; cả nhóm đã đọc.
+* **Output:** File đã chốt trong repo; danh sách điểm cần sửa (nếu có).
+* **DoD:** Không còn chỗ nào mâu thuẫn giữa hai file về tên thẻ, đánh số mục.
 * **Deadline:** Ngày 1 tuần 1.
 * **Phụ thuộc:** Không.
 
 ### 🔴 T-A02: Tạo repo Git + cấu trúc thư mục dự án
-* **Mô tả:** Tạo repo GitHub/GitLab private, mời Thiết + Vinh làm collaborator. Tạo cấu trúc thư mục theo Phần 7 của `ProjectBackground`:
+* **Mô tả:** Tạo repo GitHub/GitLab private để lưu trữ và quản lý phiên bản. Tạo cấu trúc thư mục theo Phần 7 của `ProjectBackground`:
   ```text
   ExamBank/
   ├── Data/
@@ -77,7 +72,7 @@
   └── .gitignore
   ```
 * **Output:** Repo có `README.md` mô tả cấu trúc + `.gitignore` (loại `bin/`, `obj/`, `.vs/`, `*.user`).
-* **DoD:** Cả 3 người clone được, push thử 1 file thành công.
+* **DoD:** Clone và push thử 1 file thành công.
 * **Deadline:** Ngày 1 tuần 1.
 * **Phụ thuộc:** Không.
 
@@ -111,8 +106,8 @@
 * **Deadline:** Ngày 4 tuần 1. *(lùi lên từ tuần 2 để T-A06, T-A11 kịp tuần 2)*
 * **Phụ thuộc:** T-A02.
 
-### 🔴 T-A06: Viết Helpers/XmlHelper.cs — BLOCKER của nhóm
-> ⚠️ **Cảnh báo:** Thiết và Vinh không nối DAL/form được nếu class này chưa xong.
+### 🔴 T-A06: Viết Helpers/XmlHelper.cs — BLOCKER
+> ⚠️ **Cảnh báo:** Không nối DAL/form được nếu class này chưa xong.
 
 * **Mô tả:** Viết class static `XmlHelper` trong `Helpers/` gồm các hàm:
   ```csharp
@@ -128,12 +123,12 @@
   ```
   *(Kiểm tra khóa ngoại KHÔNG nằm ở đây mà ở `ForeignKeyChecker`, T-A13.)*
 * **Output:** Class hoàn chỉnh + test nhỏ trong `Docs/XmlHelper-TestCases.md` (5 case).
-* **DoD:** Thiết và Vinh gọi được `XmlHelper.LoadXml("CauHoi.xml")` từ form của họ mà không lỗi; `ValidateXml` trả `false` + danh sách lỗi khi file sai.
+* **DoD:** Gọi được `XmlHelper.LoadXml("CauHoi.xml")` từ form mà không lỗi; `ValidateXml` trả `false` + danh sách lỗi khi file sai.
 * **Deadline:** Ngày 2 tuần 2.
 * **Phụ thuộc:** T-A04, T-A05.
 
 ### 🔴 T-A11: Viết DAL/NguoiDungDAL.cs + Session + phân quyền *(đưa lên tuần 2)*
-> Phải xong trước khi Vinh nộp form Đăng nhập (T-C02).
+> Phải xong trước khi hoàn thiện form Đăng nhập (T-C02).
 
 * **Mô tả:**
   ```csharp
@@ -169,7 +164,7 @@
 * **Output:** Class hoàn chỉnh.
 * **DoD:** `TransformToHtml("DeThi.xsl", "DT001")` trả về chuỗi HTML có **nội dung câu hỏi và tên môn** (không chỉ mã), gán vào `WebBrowser.DocumentText` hiển thị đẹp; truyền mã đề không tồn tại không làm chương trình crash.
 * **Deadline:** Ngày 5 tuần 2.
-* **Phụ thuộc:** T-A05, T-A06. Phối hợp với Thiết (T-B03) để test cùng lúc.
+* **Phụ thuộc:** T-A05, T-A06, T-B03.
 
 ### 🔴 T-A08: Viết DAL/MonHocDAL.cs
 * **Mô tả:** CRUD môn học dùng LINQ to XML:
@@ -260,14 +255,14 @@
 * **Mô tả:** Đặt `ValidateXml` + `ForeignKeyChecker.CheckAll()` **trong lớp DAL** (một chỗ duy nhất) để mọi form được hưởng:
   1. Khi load dữ liệu: file XML lỗi $\rightarrow$ DAL ném exception có thông điệp rõ.
   2. Trước khi ghi: validate bản XML mới; fail $\rightarrow$ không ghi (rollback).
-  Form chỉ cần bắt exception và hiện `MessageBox` — Tài hướng dẫn Thiết và Vinh đoạn `try-catch` mẫu (copy-paste), không sửa logic từng form.
-* **Output:** Sửa `MonHocDAL`, `CauHoiDAL`, `DeThiDAL`, `NguoiDungDAL`; đoạn mã mẫu `try-catch` cho form.
+  Form chỉ cần bắt exception và hiện `MessageBox` bằng đoạn `try-catch` thống nhất, không sửa logic từng form.
+* **Output:** Sửa `MonHocDAL`, `CauHoiDAL`, `DeThiDAL`, `NguoiDungDAL`.
 * **DoD:** Cố tình làm hỏng `CauHoi.xml` $\rightarrow$ mở form QL Câu hỏi báo lỗi rõ, không crash, không ghi đè file hỏng.
 * **Deadline:** Ngày 4 tuần 5.
 * **Phụ thuộc:** T-A12, T-A13.
 
 ### 🔴 T-A15: Xuất PDF đề thi (tùy chọn)
-* **Mô tả:** Dùng `iTextSharp` hoặc `PdfSharp` (NuGet) xuất đề thi ra PDF, 2 chế độ có/không đáp án. Sau khi xong, **gắn vào nút "Xuất PDF" (đang bị vô hiệu) trong `XemDeThi.cs`** cùng Thiết.
+* **Mô tả:** Dùng `iTextSharp` hoặc `PdfSharp` (NuGet) xuất đề thi ra PDF, 2 chế độ có/không đáp án. Sau khi xong, **gắn vào nút "Xuất PDF" (đang bị vô hiệu) trong `XemDeThi.cs`**.
 * **Output:** Hàm `PdfExporter.Export(DeThi dt, string outputPath, bool showAnswer)`.
 * **DoD:** Bấm "Xuất PDF" trong form Xem đề $\rightarrow$ mở file PDF đúng nội dung, đúng tiếng Việt có dấu.
 * **Deadline:** Ngày 3 tuần 6.
@@ -307,7 +302,7 @@
 
 ---
 
-## 3. TASK CỦA THIẾT
+## 3. NHÓM TASK XSLT, HIỂN THỊ & XUẤT FILE (T-B)
 
 ### 🟡 T-B01: Render Mermaid + DBML thành ảnh
 * **Mô tả:** Vào `mermaid.live` render code Phần 5.1 $\rightarrow$ `so-do-phan-cap.png`. Vào `dbdiagram.io` render code Phần 4.2 $\rightarrow$ `erd.png`. Lưu vào `Docs/`.
@@ -367,7 +362,7 @@
   * Nút "Xem bản in" (dùng `DeThi_Print.xsl`).
   * Nút "Xuất HTML" (gọi hàm `XuatHtml()` ở T-B08).
   * Nút "Xuất PDF": **để sẵn nhưng vô hiệu hóa (`Enabled = false`)**, T-A15 sẽ kích hoạt.
-  * Nút "Xóa đề": chỉ Admin (Vinh gắn phân quyền ở T-C07).
+  * Nút "Xóa đề": chỉ Admin (gắn phân quyền ở T-C07).
 * **Output:** `Forms/XemDeThi.cs` + `.Designer.cs`.
 * **DoD:** Chọn đề $\rightarrow$ hiển thị đúng nội dung và đẹp; "Xem bản in" không có đáp án đúng.
 * **Deadline:** Ngày 4 tuần 4.
@@ -427,7 +422,7 @@
 
 ---
 
-## 4. TASK CỦA VINH
+## 4. NHÓM TASK GIAO DIỆN (UI/UX), CRUD & KIỂM THỬ (T-C)
 
 ### 🟢 T-C01: Vẽ wireframe 5 form
 * **Mô tả:** Dùng Figma/draw.io/Balsamiq vẽ phác thảo 5 form:
@@ -447,7 +442,7 @@
   * Nút Đăng nhập $\rightarrow$ gọi `NguoiDungDAL.Login()` $\rightarrow$ nếu OK gán `Session.CurrentUser`, mở `Main`, ẩn form đăng nhập.
   * Nếu sai $\rightarrow$ `MessageBox` lỗi.
   * Nút Thoát $\rightarrow$ `Application.Exit()`.
-  * Dựng giao diện từ đầu tuần 2; nối `Login()` thật khi T-A11 báo xong (ngày 4).
+  * Dựng giao diện từ đầu tuần 2; nối `Login()` thật khi T-A11 xong (ngày 4).
 * **Output:** `Forms/DangNhap.cs` + `.Designer.cs`.
 * **DoD:** Đăng nhập đúng (`admin` / `123`) $\rightarrow$ mở `Main`; sai $\rightarrow$ báo lỗi; Enter ở ô mật khẩu $\rightarrow$ trigger nút Đăng nhập.
 * **Deadline:** Ngày 5 tuần 2.
@@ -478,7 +473,7 @@
 * **Phụ thuộc:** T-A08.
 
 ### 🟢 T-C05: Code form Forms/QLCauHoi.cs
-* **Mô tả:** Form CRUD câu hỏi (phức tạp nhất của Vinh):
+* **Mô tả:** Form CRUD câu hỏi (phức tạp nhất phần UI):
   * `DataGridView` load `CauHoiDAL.GetAll()`.
   * 9 control nhập: Mã, Nội dung (multiline), 4 đáp án, 4 `RadioButton` đáp án đúng, `ComboBox` độ khó, `ComboBox` môn.
   * 4 nút CRUD + nút Làm mới.
@@ -552,58 +547,57 @@
 
 ---
 
-## 5. TASK CHUNG (CẢ 3 NGƯỜI)
+## 5. CÁC MỐC KIỂM THỬ & HOÀN THIỆN TỔNG THỂ (T-D)
 
-### 🔵 T-D01: Họp kickoff (tuần 1)
-* **Mô tả:** Họp 1 buổi online/offline:
+### 🔵 T-D01: Khởi động dự án (tuần 1)
+* **Mô tả:** Rà soát toàn bộ kế hoạch trước khi bắt tay vào làm:
   * Review `ProjectBackground.md` v2.2.
-  * Chốt phân công (file này).
-  * Thống nhất quy ước code (mục 7).
-  * Tạo group chat + kênh liên lạc.
-* **Output:** Biên bản họp ngắn trong `Docs/MeetingNotes/`.
+  * Chốt kế hoạch thực hiện (file này).
+  * Thống nhất quy ước code cho bản thân (mục 7).
+* **Output:** Ghi chú kế hoạch ngắn trong `Docs/WorkNotes/`.
 * **Deadline:** Ngày 1 tuần 1.
 
-### 🔵 T-D02: Họp review cuối tuần 1
-* **Mô tả:** Review sản phẩm tuần 1: 4 XML, 4 XSD (có ca test sai), solution, ảnh sơ đồ, DFD, 5 wireframe.
-* **Output:** Feedback + danh sách việc cần sửa.
+### 🔵 T-D02: Rà soát sản phẩm cuối tuần 1
+* **Mô tả:** Tự kiểm tra toàn bộ sản phẩm tuần 1: 4 XML, 4 XSD (có ca test sai), solution, ảnh sơ đồ, DFD, 5 wireframe.
+* **Output:** Danh sách điểm cần chỉnh sửa (nếu có).
 * **Deadline:** Cuối tuần 1.
 
 ### 🔵 T-D03: Test tích hợp cuối tuần 2
-* **Mô tả:** Cả 3 ngồi cùng test:
+* **Mô tả:** Tự chạy kiểm thử tích hợp:
   * Đăng nhập (`admin`/`123`) $\rightarrow$ mở `Main`.
-  * Hiển thị đề mẫu qua `WebBrowser` bằng `XslHelper` (dùng form thử tạm của Thiết, vì `XemDeThi.cs` chính làm ở tuần 4): kiểm tra thấy nội dung câu hỏi và tên môn.
+  * Hiển thị đề mẫu qua `WebBrowser` bằng `XslHelper` (dùng form thử tạm, vì `XemDeThi.cs` chính làm ở tuần 4): kiểm tra thấy nội dung câu hỏi và tên môn.
   * Validate XML (file đúng và file cố tình hỏng).
-* **Output:** Danh sách bug + assign người fix.
+* **Output:** Danh sách bug cần fix.
 * **Deadline:** Cuối tuần 2.
 
 ### 🔵 T-D04: Test CRUD end-to-end cuối tuần 4
 * **Mô tả:** Test toàn bộ luồng: thêm môn $\rightarrow$ thêm câu $\rightarrow$ tạo đề $\rightarrow$ xem đề $\rightarrow$ sửa $\rightarrow$ xóa.
-* **Output:** Danh sách bug + assign.
+* **Output:** Danh sách bug cần fix.
 * **Deadline:** Cuối tuần 4.
 
 ### 🔵 T-D05: Test validation + phân quyền cuối tuần 5
 * **Mô tả:** Test các case "âm": XML hỏng, thiếu FK, câu hỏi khác môn trong đề, Giáo viên xóa môn/câu hỏi/đề.
-* **Output:** Danh sách bug + assign.
+* **Output:** Danh sách bug cần fix.
 * **Deadline:** Cuối tuần 5.
 
 ### 🔵 T-D06: Fix bug + test trên máy khác cuối tuần 6
-* **Mô tả:** Cả 3 fix bug còn lại. Sau đó copy thư mục dự án sang máy khác (hoặc máy ảo), giải nén, chạy thử $\rightarrow$ phải chạy được không lỗi (kiểm tra *Copy to Output Directory* cho `Data/`, `Schemas/`, `Styles/`).
+* **Mô tả:** Fix toàn bộ bug còn lại. Sau đó copy thư mục dự án sang máy khác (hoặc máy ảo), giải nén, chạy thử $\rightarrow$ phải chạy được không lỗi (kiểm tra *Copy to Output Directory* cho `Data/`, `Schemas/`, `Styles/`).
 * **Output:** Bản build final chạy được trên máy sạch.
 * **Deadline:** Cuối tuần 6.
 
 ### 🔵 T-D07: Viết Kết luận + Hướng phát triển
-* **Mô tả:** Mỗi người viết 1 đoạn (~$\frac{1}{2}$ trang):
-  * **Tài:** tổng kết kỹ thuật (XML, XSD, LINQ to XML, XPath).
-  * **Thiết:** tổng kết XSLT + hiển thị.
-  * **Vinh:** tổng kết UI + trải nghiệm người dùng.
-  * Tài gộp + viết phần "Hướng phát triển" (chấm điểm tự động, quản lý lớp học, mobile app, băm mật khẩu có salt, mở rộng mã vượt 999…).
+* **Mô tả:** Viết phần Kết luận + Hướng phát triển trong `BaoCao.docx` (~$1.5$ trang):
+  * Tổng kết kỹ thuật (XML, XSD, LINQ to XML, XPath).
+  * Tổng kết XSLT + hiển thị.
+  * Tổng kết UI + trải nghiệm người dùng.
+  * Hướng phát triển (chấm điểm tự động, quản lý lớp học, mobile app, băm mật khẩu có salt, mở rộng mã vượt 999…).
 * **Output:** Phần Kết luận trong `BaoCao.docx`.
 * **Deadline:** Ngày 5 tuần 7.
 
 ### 🔵 T-D08: Review báo cáo + đóng gói + nộp
-* **Mô tả:** Tài review toàn bộ `BaoCao.docx` (format, chính tả, ảnh). Cả 3 kiểm tra Checklist nghiệm thu (mục 8). Đóng gói `.zip` theo cấu trúc (các thư mục `Data/`, `Schemas/`, `Styles/` ở ngoài là bản sao để người chấm dễ xem; bản chạy được nằm trong `SourceCode/`):
+* **Mô tả:** Tự review toàn bộ `BaoCao.docx` (format, chính tả, ảnh). Kiểm tra Checklist nghiệm thu (mục 8). Đóng gói `.zip` theo cấu trúc (các thư mục `Data/`, `Schemas/`, `Styles/` ở ngoài là bản sao để người chấm dễ xem; bản chạy được nằm trong `SourceCode/`):
   ```text
-  Nhom_X_ExamBank.zip
+  ExamBank.zip
   ├── SourceCode/        (toàn bộ solution, đã xóa bin/obj)
   ├── Data/             (4 file XML)
   ├── Schemas/          (4 file XSD)
@@ -618,7 +612,7 @@
 
 ## 6. TIMELINE & DEADLINE
 
-| Tuần | Tài | Thiết | Vinh | Task chung |
+| Tuần | Mảng Data & Logic (T-A) | Mảng XSLT & Hiển thị (T-B) | Mảng UI & Kiểm thử (T-C) | Mốc kiểm thử & Báo cáo (T-D) |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | T-A01 $\rightarrow$ T-A05 | T-B01, T-B02 | T-C01 | T-D01, T-D02 |
 | **2** | T-A06, T-A11, T-A07 | T-B03, T-B04 | T-C02 | T-D03 |
@@ -629,7 +623,7 @@
 | **7** | T-A18 (mốc 2) | T-B11 (mốc 2) | T-C10 (mốc 2) | T-D07, T-D08 |
 
 ### Deadline cứng (không được trễ)
-* **Cuối tuần 1:** 4 XML + 4 XSD (có `xs:key`/`xs:unique`) phải xong (T-A03, T-A04) và solution tạo xong (T-A05) $\rightarrow$ nếu trễ, cả nhóm không code được.
+* **Cuối tuần 1:** 4 XML + 4 XSD (có `xs:key`/`xs:unique`) phải xong (T-A03, T-A04) và solution tạo xong (T-A05) $\rightarrow$ nếu trễ sẽ không code được các tuần sau.
 * **Cuối tuần 2:** `XmlHelper` (T-A06), `NguoiDungDAL.Login` + `Session` (T-A11), `XslHelper` (T-A07) phải xong $\rightarrow$ blocker cho tuần 3 và cho form Đăng nhập.
 * **Cuối tuần 3:** `TaoDeThi()` (T-A10) phải xong $\rightarrow$ blocker cho nối DAL ở form Tạo đề (T-B05) và Xem đề (T-B06).
 * **Cuối tuần 5:** Validation + FK trong DAL (T-A14) xong; bản nháp báo cáo các phần Thiết kế CSDL XML, XSLT, Cài đặt đã có.
@@ -638,12 +632,11 @@
 
 ---
 
-## 7. QUY ƯỚC LÀM VIỆC NHÓM
+## 7. QUY ƯỚC LÀM VIỆC CÁ NHÂN
 
 ### 7.1. Git workflow
 * **Branch chính:** `main` (luôn chạy được).
-* **Branch cá nhân:** `feature/ten-task` (VD: `feature/tai-xmlhelper`).
-* **Quy trình:** Tạo branch $\rightarrow$ code $\rightarrow$ commit $\rightarrow$ push $\rightarrow$ tạo Pull Request $\rightarrow$ 1 người khác review $\rightarrow$ merge.
+* **Branch tính năng:** `feature/ten-task` (VD: `feature/xmlhelper`) — tách branch khi làm tính năng lớn để dễ rollback nếu lỗi.
 * **Commit message:** `[T-A06] Viết XmlHelper.cs` (luôn ghi mã task).
 * **Không commit file:** `bin/`, `obj/`, `.vs/`, `*.user`.
 
@@ -652,16 +645,11 @@
 * **XML:** Thụt lề 2 space, encoding UTF-8, có `<?xml version="1.0" encoding="utf-8"?>`.
 * **Comment:** Mỗi hàm public có `/// <summary>`.
 * **Try-catch:** Mọi chỗ đọc/ghi file phải có, message lỗi thân thiện.
-* **Đồng bộ dữ liệu:** Đổi tên/thêm/xóa thẻ XML phải sửa đồng thời XML mẫu, XSD, XSLT, `ForeignKeyChecker`, DAL và báo cả nhóm.
+* **Đồng bộ dữ liệu:** Đổi tên/thêm/xóa thẻ XML phải sửa đồng thời XML mẫu, XSD, XSLT, `ForeignKeyChecker` và DAL.
 
-### 7.3. Liên lạc
-* **Group chat:** Zalo/Messenger/Telegram (nhóm 3 người).
-* **Họp online:** Google Meet (cuối tuần).
-* **Báo cáo tiến độ:** Mỗi tối Chủ nhật, mỗi người gửi 1 tin nhắn: `"Tuần này xong gì, tuần sau làm gì, có blocker gì"`.
-
-### 7.4. Xử lý blocker
-* Nếu task bị block $> 1$ ngày $\rightarrow$ báo ngay trong group để cả nhóm hỗ trợ.
-* Nếu Tài (người giữ nhiều blocker) bị kẹt $\rightarrow$ Thiết hoặc Vinh có thể nhảy vào giúp.
+### 7.3. Tự kiểm soát tiến độ
+* **Rà soát cuối tuần:** Mỗi tối Chủ nhật, tự đối chiếu bảng Timeline (mục 6) để đánh dấu task đã xong và điều chỉnh lịch tuần kế tiếp nếu có task bị trễ.
+* **Ưu tiên blocker:** Nếu một task blocker bị kẹt quá 1 ngày, tập trung giải quyết dứt điểm hoặc cắt giảm phần tùy chọn để giữ đúng tiến độ.
 
 ---
 
@@ -704,12 +692,12 @@
 
 ## 📌 GHI CHÚ CUỐI
 
-* File này là "hợp đồng" giữa 3 người. Ai nhận task nào, deadline nào, DoD ra sao — đều ghi rõ. Nếu có thay đổi $\rightarrow$ cập nhật file này + báo cả nhóm.
+* File này là kế hoạch thực hiện cá nhân xuyên suốt 7 tuần. Tất cả task, deadline, DoD đều giữ nguyên yêu cầu kỹ thuật từ `ProjectBackground.md` v2.2.
 * Task **T-A15 (PDF), T-A16 (Log), T-A17 (Backup)** và form QL Người dùng (trong T-C07) là phần tùy chọn, có thể bỏ nếu hết thời gian.
-* Ưu tiên đúng thứ tự: Task nào là blocker (`T-A04`, `T-A06`, `T-A11`, `T-A07`, `T-A10`) phải xong trước — nếu trễ, cả nhóm trễ theo.
+* Ưu tiên đúng thứ tự: Task nào là blocker (`T-A04`, `T-A06`, `T-A11`, `T-A07`, `T-A10`) phải xong trước — nếu trễ sẽ kéo theo các tuần sau.
 * Test sớm, test thường xuyên. Đừng đợi cuối tuần 6 mới test.
 * Viết báo cáo theo mốc, đừng để dồn tuần 7.
 * Hỏi giảng viên sớm nếu không chắc yêu cầu — đừng đoán.
 
 ---
-*HẾT FILE — `TaskAssignment.md` v1.1 (20/11/2026), đồng bộ với `ProjectBackground.md` v2.2*
+*HẾT FILE — `TaskAssignment.md` v1.2 (Bản cá nhân), đồng bộ với `ProjectBackground.md` v2.2*

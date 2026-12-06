@@ -16,7 +16,8 @@ namespace Final_XML
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            // Sửa Form1 thành DangNhap nếu bạn đã đổi tên ở Bước 1
+            Application.Run(new DangNhap());
         }
     }
 }
