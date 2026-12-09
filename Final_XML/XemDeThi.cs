@@ -28,7 +28,7 @@ namespace Final_XML
             }
 
             // Tự động kích hoạt nút Xuất PDF nếu đã cài iTextSharp (T-A15)
-            // btnXuatPdf.Enabled = true;
+            btnXuatPdf.Enabled = true;
         }
 
         private void LoadDanhSachDeThi()
@@ -139,10 +139,46 @@ namespace Final_XML
 
         private void btnXuatPdf_Click(object sender, EventArgs e)
         {
-            // Hàm này sẽ được kích hoạt ở T-A15
-            if (lstDeThi.SelectedValue == null) return;
+            if (lstDeThi.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn một đề thi để xuất!", "Thông báo");
+                return;
+            }
 
-            MessageBox.Show("Tính năng xuất PDF sẽ được kích hoạt sau khi cài đặt iTextSharp.", "Thông báo");
+            SaveFileDialog sfd = new SaveFileDialog
+            {
+                Filter = "PDF Files|*.pdf",
+                FileName = $"DeThi_{lstDeThi.SelectedValue}.pdf"
+            };
+
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // Lấy thông tin đề thi từ DAL
+                    var deThi = DeThiDAL.GetById(lstDeThi.SelectedValue.ToString());
+
+                    // Gọi hàm xuất PDF (đã viết ở T-A15)
+                    // Tham số thứ 3: true = có hiện đáp án, false = không hiện
+                    PdfExporter.Export(deThi, sfd.FileName, !isPrintMode);
+
+                    MessageBox.Show("Xuất PDF thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    if (MessageBox.Show("Bạn có muốn mở file không?", "Mở file", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    {
+                        System.Diagnostics.Process.Start(sfd.FileName);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi xuất PDF: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void pnlTop_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
