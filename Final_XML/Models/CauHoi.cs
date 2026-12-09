@@ -3,6 +3,8 @@
     public class CauHoi
     {
         public string MaCauHoi { get; set; }
+
+        public string LoaiCauHoi { get; set; }
         public string NoiDung { get; set; }
         public string DapAnA { get; set; }
         public string DapAnB { get; set; }

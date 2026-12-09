@@ -27,7 +27,9 @@ namespace Final_XML.Helpers
             var dsTenDangNhap = docNguoiDung.Descendants("NguoiDung").Select(x => x.Element("TenDangNhap")?.Value).ToList();
 
             var dictCauHoi_MonHoc = docCauHoi.Descendants("CauHoi")
-                .ToDictionary(x => x.Element("MaCauHoi")?.Value, x => x.Element("MaMonHoc")?.Value);
+                .GroupBy(x => x.Element("MaCauHoi")?.Value)
+                .Where(g => g.Key != null)
+                .ToDictionary(g => g.Key, g => g.First().Element("MaMonHoc")?.Value);
 
             foreach (var ch in docCauHoi.Descendants("CauHoi"))
             {
@@ -58,7 +60,11 @@ namespace Final_XML.Helpers
                         continue;
                     }
 
-                    string maMH_CauHoi = dictCauHoi_MonHoc[maCH];
+                    if (!dictCauHoi_MonHoc.TryGetValue(maCH, out string maMH_CauHoi))
+                    {
+                        errors.Add($"Đề thi {maDT} chứa câu hỏi {maCH} không tồn tại trong CauHoi.xml.");
+                        continue;
+                    }
                     if (maMH_CauHoi != maMH_De)
                     {
                         errors.Add($"Đề thi {maDT} (môn {maMH_De}) chứa câu hỏi {maCH} thuộc môn {maMH_CauHoi} (không cùng môn).");

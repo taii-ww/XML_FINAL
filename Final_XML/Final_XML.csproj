@@ -106,6 +106,12 @@
     <Compile Include="QLMonHoc.Designer.cs">
       <DependentUpon>QLMonHoc.cs</DependentUpon>
     </Compile>
+    <Compile Include="QLNguoiDung.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLNguoiDung.Designer.cs">
+      <DependentUpon>QLNguoiDung.cs</DependentUpon>
+    </Compile>
     <Compile Include="TaoDeThi.cs">
       <SubType>Form</SubType>
     </Compile>

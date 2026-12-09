@@ -12,9 +12,14 @@ namespace Final_XML
 {
     public partial class QLCauHoi : Form
     {
+        private const string TracNghiem = "TracNghiem";
+        private const string TuLuan = "TuLuan";
+
         public QLCauHoi()
         {
             InitializeComponent();
+            // Chỉ cần bắt 1 nút: chọn rdTuLuan thì rdTracNghiem cũng đổi trạng thái
+            rdTracNghiem.CheckedChanged += rdLoaiCauHoi_CheckedChanged;
         }
 
         private void QLCauHoi_Load(object sender, EventArgs e)
@@ -26,8 +31,27 @@ namespace Final_XML
             if (!NguoiDungDAL.CanDelete(Session.CurrentUser))
             {
                 btnXoa.Visible = false;
-                btnLamMoi.Location = new Point(20, 530); // Dời nút làm mới lên
+                btnLamMoi.Location = btnXoa.Location; // Dời nút làm mới lên chỗ nút xóa
             }
+        }
+
+        private void rdLoaiCauHoi_CheckedChanged(object sender, EventArgs e)
+        {
+            CapNhatLoaiCauHoi();
+        }
+
+        private void CapNhatLoaiCauHoi()
+        {
+            bool laTracNghiem = rdTracNghiem.Checked;
+
+            txtDapAnA.Visible = txtDapAnB.Visible = txtDapAnC.Visible = laTracNghiem;
+            rdA.Visible = rdB.Visible = rdC.Visible = rdD.Visible = laTracNghiem;
+
+            // txtDapAnD được giữ lại để nhập đáp án gợi ý cho câu tự luận
+            txtDapAnD.Top = laTracNghiem ? txtDapAnC.Top + (txtDapAnC.Top - txtDapAnB.Top) : txtDapAnA.Top;
+            txtDapAnD.PlaceholderText = laTracNghiem ? "Nhập đáp án D..." : "Nhập đáp án gợi ý...";
+
+            lblDapAn.Text = laTracNghiem ? "Đáp án (Tích chọn đáp án đúng):" : "Đáp án gợi ý (nếu có):";
         }
 
         private void LoadComboBoxes()
@@ -66,6 +90,7 @@ namespace Final_XML
                     dgvCauHoi.Columns["NoiDung"].HeaderText = "Nội Dung";
                     dgvCauHoi.Columns["MaMonHoc"].HeaderText = "Môn";
                     dgvCauHoi.Columns["DoKho"].HeaderText = "Độ Khó";
+                    dgvCauHoi.Columns["LoaiCauHoi"].HeaderText = "Loại";
 
                     dgvCauHoi.Columns["DapAnA"].Visible = false;
                     dgvCauHoi.Columns["DapAnB"].Visible = false;
@@ -94,6 +119,9 @@ namespace Final_XML
             txtDapAnD.Text = "";
             rdA.Checked = false; rdB.Checked = false; rdC.Checked = false; rdD.Checked = false;
 
+            rdTracNghiem.Checked = true;
+            CapNhatLoaiCauHoi();
+
             cboDoKho.SelectedIndex = 0;
             if (cboMonHoc.Items.Count > 0) cboMonHoc.SelectedIndex = 0;
 
@@ -103,40 +131,42 @@ namespace Final_XML
 
         private void dgvCauHoi_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex < 0) return;
+
+            var row = dgvCauHoi.Rows[e.RowIndex];
+            txtMaCauHoi.Text = row.Cells["MaCauHoi"].Value?.ToString();
+            txtNoiDung.Text = row.Cells["NoiDung"].Value?.ToString();
+
+            // Lấy lại đầy đủ thông tin từ DAL (vì Grid đã ẩn đáp án)
+            var ch = CauHoiDAL.GetAll().FirstOrDefault(x => x.MaCauHoi == txtMaCauHoi.Text);
+            if (ch != null)
             {
-                var row = dgvCauHoi.Rows[e.RowIndex];
-                txtMaCauHoi.Text = row.Cells["MaCauHoi"].Value?.ToString();
-                txtNoiDung.Text = row.Cells["NoiDung"].Value?.ToString();
+                // Dữ liệu cũ chưa có LoaiCauHoi được xem là trắc nghiệm
+                bool laTuLuan = ch.LoaiCauHoi == TuLuan;
+                if (laTuLuan) rdTuLuan.Checked = true;
+                else rdTracNghiem.Checked = true;
 
-                // Lấy lại đầy đủ thông tin từ DAL (vì Grid đã ẩn đáp án)
-                var ch = CauHoiDAL.GetAll().FirstOrDefault(x => x.MaCauHoi == txtMaCauHoi.Text);
-                if (ch != null)
-                {
-                    txtDapAnA.Text = ch.DapAnA;
-                    txtDapAnB.Text = ch.DapAnB;
-                    txtDapAnC.Text = ch.DapAnC;
-                    txtDapAnD.Text = ch.DapAnD;
+                txtDapAnA.Text = laTuLuan ? "" : ch.DapAnA;
+                txtDapAnB.Text = laTuLuan ? "" : ch.DapAnB;
+                txtDapAnC.Text = laTuLuan ? "" : ch.DapAnC;
+                txtDapAnD.Text = laTuLuan ? (ch.DapAnDung ?? "") : ch.DapAnD;
 
-                    rdA.Checked = ch.DapAnDung == "A";
-                    rdB.Checked = ch.DapAnDung == "B";
-                    rdC.Checked = ch.DapAnDung == "C";
-                    rdD.Checked = ch.DapAnDung == "D";
+                rdA.Checked = !laTuLuan && ch.DapAnDung == "A";
+                rdB.Checked = !laTuLuan && ch.DapAnDung == "B";
+                rdC.Checked = !laTuLuan && ch.DapAnDung == "C";
+                rdD.Checked = !laTuLuan && ch.DapAnDung == "D";
 
-                    cboDoKho.SelectedIndex = ch.DoKho - 1;
-                    cboMonHoc.SelectedValue = ch.MaMonHoc;
-                }
-                txtMaCauHoi.ReadOnly = true;
+                cboDoKho.SelectedIndex = ch.DoKho - 1;
+                cboMonHoc.SelectedValue = ch.MaMonHoc;
             }
+            txtMaCauHoi.ReadOnly = true;
         }
 
         private bool ValidateInput(bool isInsert)
         {
-            if (string.IsNullOrWhiteSpace(txtMaCauHoi.Text) || string.IsNullOrWhiteSpace(txtNoiDung.Text) ||
-                string.IsNullOrWhiteSpace(txtDapAnA.Text) || string.IsNullOrWhiteSpace(txtDapAnB.Text) ||
-                string.IsNullOrWhiteSpace(txtDapAnC.Text) || string.IsNullOrWhiteSpace(txtDapAnD.Text))
+            if (string.IsNullOrWhiteSpace(txtMaCauHoi.Text) || string.IsNullOrWhiteSpace(txtNoiDung.Text))
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ Mã, Nội dung và 4 đáp án!", "Thông báo");
+                MessageBox.Show("Vui lòng nhập đầy đủ Mã và Nội dung!", "Thông báo");
                 return false;
             }
 
@@ -152,13 +182,31 @@ namespace Final_XML
                 return false;
             }
 
-            if (txtDapAnA.Text.Length > 255 || txtDapAnB.Text.Length > 255 || txtDapAnC.Text.Length > 255 || txtDapAnD.Text.Length > 255)
+            if (!rdTracNghiem.Checked)
+            {
+                if (txtDapAnD.Text.Length > 500)
+                {
+                    MessageBox.Show("Đáp án gợi ý không vượt quá 500 ký tự!", "Thông báo");
+                    return false;
+                }
+                return true;
+            }
+
+            var dapAn = new[] { txtDapAnA.Text, txtDapAnB.Text, txtDapAnC.Text, txtDapAnD.Text };
+
+            if (dapAn.Any(string.IsNullOrWhiteSpace))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ 4 đáp án!", "Thông báo");
+                return false;
+            }
+
+            if (dapAn.Any(x => x.Length > 255))
             {
                 MessageBox.Show("Đáp án không vượt quá 255 ký tự!", "Thông báo");
                 return false;
             }
 
-            if (!rdA.Checked && !rdB.Checked && !rdC.Checked && !rdD.Checked)
+            if (GetDapAnDung() == "")
             {
                 MessageBox.Show("Vui lòng chọn 1 đáp án đúng!", "Thông báo");
                 return false;
@@ -176,26 +224,32 @@ namespace Final_XML
             return "";
         }
 
+        private CauHoi TaoCauHoiTuForm()
+        {
+            bool laTracNghiem = rdTracNghiem.Checked;
+
+            return new CauHoi
+            {
+                MaCauHoi = txtMaCauHoi.Text.Trim(),
+                NoiDung = txtNoiDung.Text.Trim(),
+                LoaiCauHoi = laTracNghiem ? TracNghiem : TuLuan,
+                DapAnA = laTracNghiem ? txtDapAnA.Text.Trim() : "",
+                DapAnB = laTracNghiem ? txtDapAnB.Text.Trim() : "",
+                DapAnC = laTracNghiem ? txtDapAnC.Text.Trim() : "",
+                DapAnD = txtDapAnD.Text.Trim(),
+                DapAnDung = laTracNghiem ? GetDapAnDung() : txtDapAnD.Text.Trim(),
+                DoKho = cboDoKho.SelectedIndex + 1,
+                MaMonHoc = cboMonHoc.SelectedValue?.ToString()
+            };
+        }
+
         private void btnThem_Click(object sender, EventArgs e)
         {
             if (!ValidateInput(true)) return;
 
             try
             {
-                var ch = new CauHoi
-                {
-                    MaCauHoi = txtMaCauHoi.Text.Trim(),
-                    NoiDung = txtNoiDung.Text.Trim(),
-                    DapAnA = txtDapAnA.Text.Trim(),
-                    DapAnB = txtDapAnB.Text.Trim(),
-                    DapAnC = txtDapAnC.Text.Trim(),
-                    DapAnD = txtDapAnD.Text.Trim(),
-                    DapAnDung = GetDapAnDung(),
-                    DoKho = cboDoKho.SelectedIndex + 1,
-                    MaMonHoc = cboMonHoc.SelectedValue?.ToString()
-                };
-
-                CauHoiDAL.Insert(ch);
+                CauHoiDAL.Insert(TaoCauHoiTuForm());
                 MessageBox.Show("Thêm câu hỏi thành công!", "Thành công");
                 LoadData();
             }
@@ -211,20 +265,7 @@ namespace Final_XML
 
             try
             {
-                var ch = new CauHoi
-                {
-                    MaCauHoi = txtMaCauHoi.Text.Trim(),
-                    NoiDung = txtNoiDung.Text.Trim(),
-                    DapAnA = txtDapAnA.Text.Trim(),
-                    DapAnB = txtDapAnB.Text.Trim(),
-                    DapAnC = txtDapAnC.Text.Trim(),
-                    DapAnD = txtDapAnD.Text.Trim(),
-                    DapAnDung = GetDapAnDung(),
-                    DoKho = cboDoKho.SelectedIndex + 1,
-                    MaMonHoc = cboMonHoc.SelectedValue?.ToString()
-                };
-
-                CauHoiDAL.Update(ch);
+                CauHoiDAL.Update(TaoCauHoiTuForm());
                 MessageBox.Show("Cập nhật thành công!", "Thành công");
                 LoadData();
             }

@@ -15,7 +15,6 @@ namespace Final_XML.DAL
         public static NguoiDung Login(string username, string password)
         {
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return null;
 
             string hashedPassword = SecurityHelper.Sha256Hex(password);
 
@@ -41,7 +40,6 @@ namespace Final_XML.DAL
         {
             var list = new List<NguoiDung>();
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return list;
 
             foreach (var el in doc.Descendants("NguoiDung"))
             {
@@ -61,7 +59,6 @@ namespace Final_XML.DAL
         {
             if (!CanManageUsers(Session.CurrentUser)) throw new Exception("Bạn không có quyền quản lý người dùng!");
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return;
 
             if (doc.Descendants("NguoiDung").Any(x => x.Element("TenDangNhap")?.Value == nd.TenDangNhap))
                 throw new Exception("Tên đăng nhập đã tồn tại!");
@@ -82,7 +79,6 @@ namespace Final_XML.DAL
         {
             if (!CanManageUsers(Session.CurrentUser)) throw new Exception("Bạn không có quyền quản lý người dùng!");
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return;
 
             var userElement = doc.Descendants("NguoiDung")
                 .FirstOrDefault(x => x.Element("TenDangNhap")?.Value == nd.TenDangNhap);
@@ -105,11 +101,10 @@ namespace Final_XML.DAL
 
             // Quy tắc toàn vẹn: Không xóa người đã tạo đề thi
             var deThiDoc = XmlHelper.LoadXml("DeThi.xml");
-            if (deThiDoc != null && deThiDoc.Descendants("DeThi").Any(x => x.Element("NguoiTao")?.Value == username))
+            if (deThiDoc.Descendants("DeThi").Any(x => x.Element("NguoiTao")?.Value == username))
                 throw new Exception("Người dùng này đã tạo đề thi, không thể xóa!");
 
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return;
 
             var userElement = doc.Descendants("NguoiDung")
                 .FirstOrDefault(x => x.Element("TenDangNhap")?.Value == username);
@@ -125,7 +120,6 @@ namespace Final_XML.DAL
         public static void ChangePassword(string username, string oldPw, string newPw)
         {
             var doc = XmlHelper.LoadXml(FileName);
-            if (doc == null) return;
 
             var userElement = doc.Descendants("NguoiDung")
                 .FirstOrDefault(x => x.Element("TenDangNhap")?.Value == username);

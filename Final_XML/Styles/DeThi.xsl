@@ -58,6 +58,9 @@
 					color: #0a7a2f;
 					font-weight: bold;
 					}
+					.goi-y {
+					color: blue;
+					}
 					.loi {
 					color: #b00020;
 					font-style: italic;
@@ -140,27 +143,41 @@
 							<xsl:value-of select="$ch/NoiDung"/>
 						</p>
 
-						<!-- Render 4 đáp án -->
-						<xsl:call-template name="renderDapAn">
-							<xsl:with-param name="chu" select="'A'"/>
-							<xsl:with-param name="text" select="string($ch/DapAnA)"/>
-							<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
-						</xsl:call-template>
-						<xsl:call-template name="renderDapAn">
-							<xsl:with-param name="chu" select="'B'"/>
-							<xsl:with-param name="text" select="string($ch/DapAnB)"/>
-							<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
-						</xsl:call-template>
-						<xsl:call-template name="renderDapAn">
-							<xsl:with-param name="chu" select="'C'"/>
-							<xsl:with-param name="text" select="string($ch/DapAnC)"/>
-							<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
-						</xsl:call-template>
-						<xsl:call-template name="renderDapAn">
-							<xsl:with-param name="chu" select="'D'"/>
-							<xsl:with-param name="text" select="string($ch/DapAnD)"/>
-							<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
-						</xsl:call-template>
+						<xsl:choose>
+							<!-- Câu tự luận -->
+							<xsl:when test="$ch/LoaiCauHoi = 'TuLuan'">
+								<xsl:if test="normalize-space($ch/DapAnDung) != ''">
+									<div class="dap-an goi-y">
+										Đáp án gợi ý: <xsl:value-of select="$ch/DapAnDung"/>
+									</div>
+								</xsl:if>
+							</xsl:when>
+
+							<!-- Trắc nghiệm (kể cả dữ liệu cũ chưa có LoaiCauHoi) -->
+							<xsl:otherwise>
+									<!-- Render 4 đáp án -->
+							<xsl:call-template name="renderDapAn">
+								<xsl:with-param name="chu" select="'A'"/>
+								<xsl:with-param name="text" select="string($ch/DapAnA)"/>
+								<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
+							</xsl:call-template>
+							<xsl:call-template name="renderDapAn">
+								<xsl:with-param name="chu" select="'B'"/>
+								<xsl:with-param name="text" select="string($ch/DapAnB)"/>
+								<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
+							</xsl:call-template>
+							<xsl:call-template name="renderDapAn">
+								<xsl:with-param name="chu" select="'C'"/>
+								<xsl:with-param name="text" select="string($ch/DapAnC)"/>
+								<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
+							</xsl:call-template>
+							<xsl:call-template name="renderDapAn">
+								<xsl:with-param name="chu" select="'D'"/>
+								<xsl:with-param name="text" select="string($ch/DapAnD)"/>
+								<xsl:with-param name="dapAnDung" select="string($ch/DapAnDung)"/>
+							</xsl:call-template>
+							</xsl:otherwise>
+						</xsl:choose>
 					</xsl:otherwise>
 				</xsl:choose>
 			</div>

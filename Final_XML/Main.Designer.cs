@@ -22,6 +22,7 @@
             this.btnDangXuat = new Guna.UI2.WinForms.Guna2Button();
             this.btnDoiMatKhau = new Guna.UI2.WinForms.Guna2Button();
             this.btnThongKe = new Guna.UI2.WinForms.Guna2Button();
+            this.btnQLNguoiDung = new Guna.UI2.WinForms.Guna2Button();
             this.btnXemDe = new Guna.UI2.WinForms.Guna2Button();
             this.btnTaoDe = new Guna.UI2.WinForms.Guna2Button();
             this.btnQLCauHoi = new Guna.UI2.WinForms.Guna2Button();
@@ -43,6 +44,7 @@
             this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(47)))), ((int)(((byte)(61)))));
             this.pnlMenu.Controls.Add(this.btnDangXuat);
             this.pnlMenu.Controls.Add(this.btnDoiMatKhau);
+            this.pnlMenu.Controls.Add(this.btnQLNguoiDung);
             this.pnlMenu.Controls.Add(this.btnThongKe);
             this.pnlMenu.Controls.Add(this.btnXemDe);
             this.pnlMenu.Controls.Add(this.btnTaoDe);
@@ -71,7 +73,7 @@
             this.btnDangXuat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDangXuat.Name = "btnDangXuat";
             this.btnDangXuat.Size = new System.Drawing.Size(333, 74);
-            this.btnDangXuat.TabIndex = 7;
+            this.btnDangXuat.TabIndex = 8;
             this.btnDangXuat.Text = "Đăng xuất";
             this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
             // 
@@ -86,11 +88,11 @@
             this.btnDoiMatKhau.FillColor = System.Drawing.Color.Transparent;
             this.btnDoiMatKhau.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDoiMatKhau.ForeColor = System.Drawing.Color.Gainsboro;
-            this.btnDoiMatKhau.Location = new System.Drawing.Point(0, 542);
+            this.btnDoiMatKhau.Location = new System.Drawing.Point(0, 616);
             this.btnDoiMatKhau.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDoiMatKhau.Name = "btnDoiMatKhau";
             this.btnDoiMatKhau.Size = new System.Drawing.Size(333, 74);
-            this.btnDoiMatKhau.TabIndex = 6;
+            this.btnDoiMatKhau.TabIndex = 7;
             this.btnDoiMatKhau.Text = "Đổi mật khẩu";
             this.btnDoiMatKhau.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnDoiMatKhau.TextOffset = new System.Drawing.Point(20, 0);
@@ -116,7 +118,28 @@
             this.btnThongKe.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnThongKe.TextOffset = new System.Drawing.Point(20, 0);
             this.btnThongKe.Click += new System.EventHandler(this.btnMenu_Click);
-            // 
+            //
+            // btnQLNguoiDung
+            //
+            this.btnQLNguoiDung.BackColor = System.Drawing.Color.Transparent;
+            this.btnQLNguoiDung.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnQLNguoiDung.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnQLNguoiDung.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnQLNguoiDung.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnQLNguoiDung.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnQLNguoiDung.FillColor = System.Drawing.Color.Transparent;
+            this.btnQLNguoiDung.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnQLNguoiDung.ForeColor = System.Drawing.Color.Gainsboro;
+            this.btnQLNguoiDung.Location = new System.Drawing.Point(0, 542);
+            this.btnQLNguoiDung.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnQLNguoiDung.Name = "btnQLNguoiDung";
+            this.btnQLNguoiDung.Size = new System.Drawing.Size(333, 74);
+            this.btnQLNguoiDung.TabIndex = 6;
+            this.btnQLNguoiDung.Text = "Quản lý Người dùng";
+            this.btnQLNguoiDung.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnQLNguoiDung.TextOffset = new System.Drawing.Point(20, 0);
+            this.btnQLNguoiDung.Click += new System.EventHandler(this.btnMenu_Click);
+            //
             // btnXemDe
             // 
             this.btnXemDe.BackColor = System.Drawing.Color.Transparent;
@@ -223,7 +246,7 @@
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "EXAM BANK";
             this.lblLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblLogo.Click += new System.EventHandler(this.lblLogo_Click);
+           // this.lblLogo.Click += new System.EventHandler(this.lblLogo_Click);
             // 
             // pnlHeader
             // 
@@ -316,6 +339,7 @@
         private Guna.UI2.WinForms.Guna2Button btnXemDe;
         private Guna.UI2.WinForms.Guna2Button btnThongKe;
         private Guna.UI2.WinForms.Guna2Button btnDoiMatKhau;
+        private Guna.UI2.WinForms.Guna2Button btnQLNguoiDung;
         private Guna.UI2.WinForms.Guna2Button btnDangXuat;
         private Guna.UI2.WinForms.Guna2DragControl guna2DragControl1;
         private Guna.UI2.WinForms.Guna2ControlBox btnClose;

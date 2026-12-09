@@ -5,7 +5,7 @@
   <xs:element name="DanhSachDeThi">
     <xs:complexType>
       <xs:sequence>
-        <xs:element name="DeThi" maxOccurs="unbounded">
+        <xs:element name="DeThi" maxOccurs="unbounded" minOccurs="0">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="MaDeThi">

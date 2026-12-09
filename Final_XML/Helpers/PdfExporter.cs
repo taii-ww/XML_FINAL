@@ -44,23 +44,36 @@ namespace Final_XML.Helpers
                     var ch = CauHoiDAL.GetAll().FirstOrDefault(x => x.MaCauHoi == maCH);
                     if (ch == null) continue;
 
-                    // Nội dung câu hỏi
                     Paragraph pCauHoi = new Paragraph($"Câu {stt}. {ch.NoiDung}", fontDam);
                     pCauHoi.SpacingBefore = 10f;
                     document.Add(pCauHoi);
 
-                    // 4 đáp án
-                    document.Add(new Paragraph($"A. {ch.DapAnA}", fontThuong));
-                    document.Add(new Paragraph($"B. {ch.DapAnB}", fontThuong));
-                    document.Add(new Paragraph($"C. {ch.DapAnC}", fontThuong));
-                    document.Add(new Paragraph($"D. {ch.DapAnD}", fontThuong));
-
-                    // Hiển thị đáp án đúng (nếu có yêu cầu)
-                    if (showAnswer)
+                    if (ch.LoaiCauHoi == "TuLuan")
                     {
-                        Paragraph pDung = new Paragraph($"=> Đáp án đúng: {ch.DapAnDung}", fontNghieng);
-                        pDung.Font.Color = new BaseColor(0, 128, 0); // Màu xanh lá
-                        document.Add(pDung);
+                        document.Add(new Paragraph("................................................................", fontThuong));
+                        document.Add(new Paragraph("................................................................", fontThuong));
+                        document.Add(new Paragraph("................................................................", fontThuong));
+                        document.Add(new Paragraph("................................................................", fontThuong));
+                        document.Add(new Paragraph("................................................................", fontThuong));
+                        if (showAnswer && !string.IsNullOrWhiteSpace(ch.DapAnDung))
+                        {
+                            Paragraph pGoiY = new Paragraph($"Đáp án gợi ý: {ch.DapAnDung}", fontNghieng);
+                            pGoiY.Font.Color = new BaseColor(0, 128, 0);
+                            document.Add(pGoiY);
+                        }
+                    }
+                    else
+                    {
+                        document.Add(new Paragraph($"A. {ch.DapAnA}", fontThuong));
+                        document.Add(new Paragraph($"B. {ch.DapAnB}", fontThuong));
+                        document.Add(new Paragraph($"C. {ch.DapAnC}", fontThuong));
+                        document.Add(new Paragraph($"D. {ch.DapAnD}", fontThuong));
+                        if (showAnswer)
+                        {
+                            Paragraph pDung = new Paragraph($"=> Đáp án đúng: {ch.DapAnDung}", fontNghieng);
+                            pDung.Font.Color = new BaseColor(0, 128, 0);
+                            document.Add(pDung);
+                        }
                     }
 
                     stt++;

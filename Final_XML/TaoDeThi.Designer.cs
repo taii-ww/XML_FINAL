@@ -1,4 +1,8 @@
-﻿namespace Final_XML
+using System.Drawing;
+using System.Windows.Forms;
+using Guna.UI2.WinForms;
+
+namespace Final_XML
 {
     partial class TaoDeThi
     {
@@ -6,10 +10,7 @@
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
@@ -17,368 +18,131 @@
 
         private void InitializeComponent()
         {
-            this.pnlTop = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.pnlMain = new Guna.UI2.WinForms.Guna2Panel();
-            this.btnTaoDe = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblSoCauHienCo = new System.Windows.Forms.Label();
-            this.numKho = new Guna.UI2.WinForms.Guna2NumericUpDown();
-            this.lblKho = new System.Windows.Forms.Label();
-            this.numTrungBinh = new Guna.UI2.WinForms.Guna2NumericUpDown();
-            this.lblTrungBinh = new System.Windows.Forms.Label();
-            this.numDe = new Guna.UI2.WinForms.Guna2NumericUpDown();
-            this.lblDe = new System.Windows.Forms.Label();
-            this.lblTieuDeCauHoi = new System.Windows.Forms.Label();
-            this.numThoiGian = new Guna.UI2.WinForms.Guna2NumericUpDown();
-            this.lblThoiGian = new System.Windows.Forms.Label();
-            this.txtTenDe = new Guna.UI2.WinForms.Guna2TextBox();
-            this.lblTenDe = new System.Windows.Forms.Label();
-            this.cboMonHoc = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.lblMonHoc = new System.Windows.Forms.Label();
-            this.lblTieuDeThongTin = new System.Windows.Forms.Label();
-            this.pnlTop.SuspendLayout();
-            this.pnlMain.SuspendLayout();
-            this.guna2Panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numKho)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTrungBinh)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numDe)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numThoiGian)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // pnlTop
-            // 
-            this.pnlTop.BackColor = System.Drawing.Color.White;
-            this.pnlTop.Controls.Add(this.lblTitle);
-            this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTop.Location = new System.Drawing.Point(0, 0);
-            this.pnlTop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.pnlTop.Name = "pnlTop";
-            this.pnlTop.Size = new System.Drawing.Size(1333, 74);
-            this.pnlTop.TabIndex = 0;
-           
-            // 
-            // lblTitle
-            // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
-            this.lblTitle.Location = new System.Drawing.Point(27, 18);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(229, 37);
-            this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "TẠO ĐỀ THI MỚI";
-            // 
-            // pnlMain
-            // 
-            this.pnlMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
-            this.pnlMain.Controls.Add(this.btnTaoDe);
-            this.pnlMain.Controls.Add(this.guna2Panel1);
-            this.pnlMain.Controls.Add(this.numThoiGian);
-            this.pnlMain.Controls.Add(this.lblThoiGian);
-            this.pnlMain.Controls.Add(this.txtTenDe);
-            this.pnlMain.Controls.Add(this.lblTenDe);
-            this.pnlMain.Controls.Add(this.cboMonHoc);
-            this.pnlMain.Controls.Add(this.lblMonHoc);
-            this.pnlMain.Controls.Add(this.lblTieuDeThongTin);
-            this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlMain.Location = new System.Drawing.Point(0, 74);
-            this.pnlMain.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.pnlMain.Name = "pnlMain";
-            this.pnlMain.Size = new System.Drawing.Size(1333, 664);
-            this.pnlMain.TabIndex = 1;
-            // 
-            // btnTaoDe
-            // 
-            this.btnTaoDe.BorderRadius = 8;
-            this.btnTaoDe.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
-            this.btnTaoDe.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTaoDe.ForeColor = System.Drawing.Color.White;
-            this.btnTaoDe.Location = new System.Drawing.Point(400, 554);
-            this.btnTaoDe.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.btnTaoDe.Name = "btnTaoDe";
-            this.btnTaoDe.Size = new System.Drawing.Size(533, 62);
-            this.btnTaoDe.TabIndex = 8;
-            this.btnTaoDe.Text = "TẠO ĐỀ THI NGẪU NHIÊN";
-            this.btnTaoDe.Click += new System.EventHandler(this.btnTaoDe_Click);
-            // 
-            // guna2Panel1
-            // 
-            this.guna2Panel1.BackColor = System.Drawing.Color.White;
-            this.guna2Panel1.BorderColor = System.Drawing.Color.LightGray;
-            this.guna2Panel1.BorderRadius = 10;
-            this.guna2Panel1.BorderThickness = 1;
-            this.guna2Panel1.Controls.Add(this.lblSoCauHienCo);
-            this.guna2Panel1.Controls.Add(this.numKho);
-            this.guna2Panel1.Controls.Add(this.lblKho);
-            this.guna2Panel1.Controls.Add(this.numTrungBinh);
-            this.guna2Panel1.Controls.Add(this.lblTrungBinh);
-            this.guna2Panel1.Controls.Add(this.numDe);
-            this.guna2Panel1.Controls.Add(this.lblDe);
-            this.guna2Panel1.Controls.Add(this.lblTieuDeCauHoi);
-            this.guna2Panel1.Location = new System.Drawing.Point(67, 271);
-            this.guna2Panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(1200, 246);
-            this.guna2Panel1.TabIndex = 7;
-            // 
-            // lblSoCauHienCo
-            // 
-            this.lblSoCauHienCo.AutoSize = true;
-            this.lblSoCauHienCo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Italic);
-            this.lblSoCauHienCo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(140)))), ((int)(((byte)(141)))));
-            this.lblSoCauHienCo.Location = new System.Drawing.Point(533, 86);
-            this.lblSoCauHienCo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSoCauHienCo.Name = "lblSoCauHienCo";
-            this.lblSoCauHienCo.Size = new System.Drawing.Size(248, 92);
-            this.lblSoCauHienCo.TabIndex = 7;
-            this.lblSoCauHienCo.Text = "Số câu hiện có trong ngân hàng:\r\n- Dễ: 0 câu\r\n- Trung bình: 0 câu\r\n- Khó: 0 câu";
-            // 
-            // numKho
-            // 
-            this.numKho.BackColor = System.Drawing.Color.Transparent;
-            this.numKho.BorderColor = System.Drawing.Color.LightGray;
-            this.numKho.BorderRadius = 5;
-            this.numKho.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.numKho.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numKho.Location = new System.Drawing.Point(200, 185);
-            this.numKho.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.numKho.Name = "numKho";
-            this.numKho.Size = new System.Drawing.Size(267, 44);
-            this.numKho.TabIndex = 6;
-            this.numKho.UpDownButtonFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            // 
-            // lblKho
-            // 
-            this.lblKho.AutoSize = true;
-            this.lblKho.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblKho.Location = new System.Drawing.Point(67, 197);
-            this.lblKho.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblKho.Name = "lblKho";
-            this.lblKho.Size = new System.Drawing.Size(102, 23);
-            this.lblKho.TabIndex = 5;
-            this.lblKho.Text = "Số câu khó:";
-            // 
-            // numTrungBinh
-            // 
-            this.numTrungBinh.BackColor = System.Drawing.Color.Transparent;
-            this.numTrungBinh.BorderColor = System.Drawing.Color.LightGray;
-            this.numTrungBinh.BorderRadius = 5;
-            this.numTrungBinh.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.numTrungBinh.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numTrungBinh.Location = new System.Drawing.Point(200, 123);
-            this.numTrungBinh.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.numTrungBinh.Name = "numTrungBinh";
-            this.numTrungBinh.Size = new System.Drawing.Size(267, 44);
-            this.numTrungBinh.TabIndex = 4;
-            this.numTrungBinh.UpDownButtonFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            // 
-            // lblTrungBinh
-            // 
-            this.lblTrungBinh.AutoSize = true;
-            this.lblTrungBinh.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTrungBinh.Location = new System.Drawing.Point(67, 135);
-            this.lblTrungBinh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTrungBinh.Name = "lblTrungBinh";
-            this.lblTrungBinh.Size = new System.Drawing.Size(93, 23);
-            this.lblTrungBinh.TabIndex = 3;
-            this.lblTrungBinh.Text = "Số câu TB:";
-            // 
-            // numDe
-            // 
-            this.numDe.BackColor = System.Drawing.Color.Transparent;
-            this.numDe.BorderColor = System.Drawing.Color.LightGray;
-            this.numDe.BorderRadius = 5;
-            this.numDe.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.numDe.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numDe.Location = new System.Drawing.Point(200, 62);
-            this.numDe.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.numDe.Name = "numDe";
-            this.numDe.Size = new System.Drawing.Size(267, 44);
-            this.numDe.TabIndex = 2;
-            this.numDe.UpDownButtonFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            // 
-            // lblDe
-            // 
-            this.lblDe.AutoSize = true;
-            this.lblDe.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblDe.Location = new System.Drawing.Point(67, 74);
-            this.lblDe.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblDe.Name = "lblDe";
-            this.lblDe.Size = new System.Drawing.Size(92, 23);
-            this.lblDe.TabIndex = 1;
-            this.lblDe.Text = "Số câu dễ:";
-            // 
-            // lblTieuDeCauHoi
-            // 
-            this.lblTieuDeCauHoi.AutoSize = true;
-            this.lblTieuDeCauHoi.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblTieuDeCauHoi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.lblTieuDeCauHoi.Location = new System.Drawing.Point(27, 12);
-            this.lblTieuDeCauHoi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTieuDeCauHoi.Name = "lblTieuDeCauHoi";
-            this.lblTieuDeCauHoi.Size = new System.Drawing.Size(266, 28);
-            this.lblTieuDeCauHoi.TabIndex = 0;
-            this.lblTieuDeCauHoi.Text = "CẤU HÌNH SỐ LƯỢNG CÂU";
-            // 
-            // numThoiGian
-            // 
-            this.numThoiGian.BackColor = System.Drawing.Color.Transparent;
-            this.numThoiGian.BorderColor = System.Drawing.Color.LightGray;
-            this.numThoiGian.BorderRadius = 5;
-            this.numThoiGian.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.numThoiGian.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.numThoiGian.Location = new System.Drawing.Point(800, 197);
-            this.numThoiGian.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.numThoiGian.Maximum = new decimal(new int[] {
-            600,
-            0,
-            0,
-            0});
-            this.numThoiGian.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numThoiGian.Name = "numThoiGian";
-            this.numThoiGian.Size = new System.Drawing.Size(467, 44);
-            this.numThoiGian.TabIndex = 6;
-            this.numThoiGian.UpDownButtonFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.numThoiGian.Value = new decimal(new int[] {
-            45,
-            0,
-            0,
-            0});
-            // 
-            // lblThoiGian
-            // 
-            this.lblThoiGian.AutoSize = true;
-            this.lblThoiGian.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblThoiGian.Location = new System.Drawing.Point(795, 160);
-            this.lblThoiGian.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblThoiGian.Name = "lblThoiGian";
-            this.lblThoiGian.Size = new System.Drawing.Size(211, 23);
-            this.lblThoiGian.TabIndex = 5;
-            this.lblThoiGian.Text = "Thời gian làm bài (phút):";
-            // 
-            // txtTenDe
-            // 
-            this.txtTenDe.BorderColor = System.Drawing.Color.LightGray;
-            this.txtTenDe.BorderRadius = 5;
-            this.txtTenDe.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtTenDe.DefaultText = "";
-            this.txtTenDe.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.txtTenDe.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtTenDe.Location = new System.Drawing.Point(800, 98);
-            this.txtTenDe.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.txtTenDe.Name = "txtTenDe";
-            this.txtTenDe.PasswordChar = '\0';
-            this.txtTenDe.PlaceholderText = "Nhập tên đề thi...";
-            this.txtTenDe.SelectedText = "";
-            this.txtTenDe.Size = new System.Drawing.Size(467, 44);
-            this.txtTenDe.TabIndex = 4;
-            // 
-            // lblTenDe
-            // 
-            this.lblTenDe.AutoSize = true;
-            this.lblTenDe.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTenDe.Location = new System.Drawing.Point(795, 62);
-            this.lblTenDe.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTenDe.Name = "lblTenDe";
-            this.lblTenDe.Size = new System.Drawing.Size(94, 23);
-            this.lblTenDe.TabIndex = 3;
-            this.lblTenDe.Text = "Tên đề thi:";
-            // 
-            // cboMonHoc
-            // 
-            this.cboMonHoc.BackColor = System.Drawing.Color.Transparent;
-            this.cboMonHoc.BorderColor = System.Drawing.Color.LightGray;
-            this.cboMonHoc.BorderRadius = 5;
-            this.cboMonHoc.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.cboMonHoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboMonHoc.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.cboMonHoc.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.cboMonHoc.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cboMonHoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
-            this.cboMonHoc.ItemHeight = 30;
-            this.cboMonHoc.Location = new System.Drawing.Point(67, 197);
-            this.cboMonHoc.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.cboMonHoc.Name = "cboMonHoc";
-            this.cboMonHoc.Size = new System.Drawing.Size(665, 36);
-            this.cboMonHoc.TabIndex = 2;
-            this.cboMonHoc.SelectedIndexChanged += new System.EventHandler(this.cboMonHoc_SelectedIndexChanged);
-            // 
-            // lblMonHoc
-            // 
-            this.lblMonHoc.AutoSize = true;
-            this.lblMonHoc.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblMonHoc.Location = new System.Drawing.Point(61, 160);
-            this.lblMonHoc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblMonHoc.Name = "lblMonHoc";
-            this.lblMonHoc.Size = new System.Drawing.Size(84, 23);
-            this.lblMonHoc.TabIndex = 1;
-            this.lblMonHoc.Text = "Môn học:";
-            // 
-            // lblTieuDeThongTin
-            // 
-            this.lblTieuDeThongTin.AutoSize = true;
-            this.lblTieuDeThongTin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblTieuDeThongTin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
-            this.lblTieuDeThongTin.Location = new System.Drawing.Point(67, 25);
-            this.lblTieuDeThongTin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTieuDeThongTin.Name = "lblTieuDeThongTin";
-            this.lblTieuDeThongTin.Size = new System.Drawing.Size(195, 28);
-            this.lblTieuDeThongTin.TabIndex = 0;
-            this.lblTieuDeThongTin.Text = "THÔNG TIN ĐỀ THI";
-            // 
-            // TaoDeThi
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1333, 738);
-            this.Controls.Add(this.pnlMain);
-            this.Controls.Add(this.pnlTop);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.Name = "TaoDeThi";
-            this.Text = "Tạo đề thi";
-            this.Load += new System.EventHandler(this.TaoDeThi_Load);
-            this.pnlTop.ResumeLayout(false);
-            this.pnlTop.PerformLayout();
-            this.pnlMain.ResumeLayout(false);
-            this.pnlMain.PerformLayout();
-            this.guna2Panel1.ResumeLayout(false);
-            this.guna2Panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numKho)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTrungBinh)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numDe)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numThoiGian)).EndInit();
-            this.ResumeLayout(false);
+            pnlTop = new Guna2Panel(); pnlMain = new Guna2Panel(); guna2Panel1 = new Guna2Panel();
+            lblTitle = new Label(); lblTieuDeThongTin = new Label(); lblMonHoc = new Label(); lblTenDe = new Label();
+            lblThoiGian = new Label(); lblTieuDeCauHoi = new Label(); lblDe = new Label(); lblTrungBinh = new Label();
+            lblKho = new Label(); lblSoCauHienCo = new Label();
+            cboMonHoc = new Guna2ComboBox(); txtTenDe = new Guna2TextBox();
+            numThoiGian = new Guna2NumericUpDown(); numDe = new Guna2NumericUpDown();
+            numTrungBinh = new Guna2NumericUpDown(); numKho = new Guna2NumericUpDown();
+            btnTaoDe = new Guna2Button(); btnTaoDeThuCong = new Guna2Button();
+            tabCheDo = new Guna2TabControl(); tabNgauNhien = new TabPage(); tabTuChon = new TabPage();
+            dgvChonCauHoi = new Guna2DataGridView();
+            colChon = new DataGridViewCheckBoxColumn(); colMaCH = new DataGridViewTextBoxColumn();
+            colNoiDung = new DataGridViewTextBoxColumn(); colDoKho = new DataGridViewTextBoxColumn();
+            colLoai = new DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)(dgvChonCauHoi)).BeginInit();
+            SuspendLayout();
 
+            // Header
+            pnlTop.BackColor = Color.White; pnlTop.Dock = DockStyle.Top; pnlTop.Size = new Size(1333, 74);
+            pnlTop.Controls.Add(lblTitle);
+            lblTitle.AutoSize = true; lblTitle.Location = new Point(27, 18); lblTitle.Text = "TẠO ĐỀ THI MỚI";
+            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold); lblTitle.ForeColor = Color.FromArgb(52, 73, 94);
+
+            // Phần nhập dùng chung
+            pnlMain.BackColor = Color.FromArgb(245, 246, 250); pnlMain.Dock = DockStyle.Fill; pnlMain.AutoScroll = true;
+            pnlMain.Controls.AddRange(new Control[] { lblTieuDeThongTin, lblMonHoc, cboMonHoc, lblTenDe, txtTenDe,
+                lblThoiGian, numThoiGian, tabCheDo });
+
+            lblTieuDeThongTin.AutoSize = true; lblTieuDeThongTin.Location = new Point(67, 10); lblTieuDeThongTin.Text = "THÔNG TIN ĐỀ THI";
+            lblTieuDeThongTin.Font = new Font("Segoe UI", 12F, FontStyle.Bold); lblTieuDeThongTin.ForeColor = Color.FromArgb(41, 128, 185);
+
+            lblMonHoc.AutoSize = true; lblMonHoc.Location = new Point(63, 45); lblMonHoc.Text = "Môn học:";
+            lblMonHoc.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            cboMonHoc.BorderRadius = 5; cboMonHoc.DropDownStyle = ComboBoxStyle.DropDownList; cboMonHoc.Font = new Font("Segoe UI", 10F);
+            cboMonHoc.ItemHeight = 38; cboMonHoc.Location = new Point(67, 72); cboMonHoc.Size = new Size(500, 44); cboMonHoc.TabIndex = 0;
+            cboMonHoc.SelectedIndexChanged += new System.EventHandler(cboMonHoc_SelectedIndexChanged);
+
+            lblTenDe.AutoSize = true; lblTenDe.Location = new Point(586, 45); lblTenDe.Text = "Tên đề thi:";
+            lblTenDe.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            txtTenDe.BorderRadius = 5; txtTenDe.Font = new Font("Segoe UI", 10F); txtTenDe.PlaceholderText = "Nhập tên đề thi...";
+            txtTenDe.Location = new Point(590, 72); txtTenDe.Size = new Size(440, 44); txtTenDe.TabIndex = 1;
+
+            lblThoiGian.AutoSize = true; lblThoiGian.Location = new Point(1046, 45); lblThoiGian.Text = "Thời gian (phút):";
+            lblThoiGian.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            numThoiGian.BackColor = Color.Transparent; numThoiGian.BorderRadius = 5; numThoiGian.Font = new Font("Segoe UI", 10F);
+            numThoiGian.Location = new Point(1050, 72); numThoiGian.Size = new Size(217, 44); numThoiGian.TabIndex = 2;
+            numThoiGian.Maximum = 600; numThoiGian.Minimum = 1; numThoiGian.Value = 45;
+
+            // TabControl
+            tabCheDo.Alignment = TabAlignment.Top; tabCheDo.ItemSize = new Size(220, 40);
+            tabCheDo.Location = new Point(67, 135); tabCheDo.Size = new Size(1200, 510); tabCheDo.TabIndex = 3;
+            tabCheDo.Controls.Add(tabNgauNhien); tabCheDo.Controls.Add(tabTuChon);
+            tabCheDo.TabMenuBackColor = Color.White;
+            tabCheDo.TabButtonIdleState.FillColor = Color.White;
+            tabCheDo.TabButtonIdleState.ForeColor = Color.FromArgb(52, 73, 94);
+            tabCheDo.TabButtonSelectedState.FillColor = Color.FromArgb(41, 128, 185);
+            tabCheDo.TabButtonSelectedState.ForeColor = Color.White;
+
+            // Tab 1
+            tabNgauNhien.Text = "Tạo ngẫu nhiên"; tabNgauNhien.BackColor = Color.FromArgb(245, 246, 250);
+            tabNgauNhien.Controls.Add(guna2Panel1); tabNgauNhien.Controls.Add(btnTaoDe);
+            guna2Panel1.BackColor = Color.White; guna2Panel1.BorderColor = Color.LightGray; guna2Panel1.BorderThickness = 1;
+            guna2Panel1.Location = new Point(0, 10); guna2Panel1.Size = new Size(1190, 246);
+            guna2Panel1.Controls.AddRange(new Control[] { lblTieuDeCauHoi, lblDe, numDe, lblTrungBinh, numTrungBinh, lblKho, numKho, lblSoCauHienCo });
+
+            lblTieuDeCauHoi.AutoSize = true; lblTieuDeCauHoi.Location = new Point(27, 12); lblTieuDeCauHoi.Text = "CẤU HÌNH SỐ LƯỢNG CÂU";
+            lblTieuDeCauHoi.Font = new Font("Segoe UI", 12F, FontStyle.Bold); lblTieuDeCauHoi.ForeColor = Color.FromArgb(41, 128, 185);
+            lblDe.AutoSize = true; lblDe.Location = new Point(67, 74); lblDe.Text = "Số câu dễ:"; lblDe.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTrungBinh.AutoSize = true; lblTrungBinh.Location = new Point(67, 135); lblTrungBinh.Text = "Số câu TB:"; lblTrungBinh.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblKho.AutoSize = true; lblKho.Location = new Point(67, 197); lblKho.Text = "Số câu khó:"; lblKho.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            numDe.BackColor = Color.Transparent; numDe.BorderRadius = 5; numDe.Location = new Point(200, 62); numDe.Size = new Size(267, 44);
+            numTrungBinh.BackColor = Color.Transparent; numTrungBinh.BorderRadius = 5; numTrungBinh.Location = new Point(200, 123); numTrungBinh.Size = new Size(267, 44);
+            numKho.BackColor = Color.Transparent; numKho.BorderRadius = 5; numKho.Location = new Point(200, 185); numKho.Size = new Size(267, 44);
+            lblSoCauHienCo.AutoSize = true; lblSoCauHienCo.Location = new Point(533, 86);
+            lblSoCauHienCo.Font = new Font("Segoe UI", 10F, FontStyle.Italic); lblSoCauHienCo.ForeColor = Color.FromArgb(127, 140, 141);
+            lblSoCauHienCo.Text = "Số câu hiện có trong ngân hàng:\n- Dễ: 0 câu\n- Trung bình: 0 câu\n- Khó: 0 câu";
+
+            btnTaoDe.BorderRadius = 8; btnTaoDe.FillColor = Color.FromArgb(46, 204, 113); btnTaoDe.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnTaoDe.Location = new Point(330, 290); btnTaoDe.Size = new Size(533, 62); btnTaoDe.Text = "TẠO ĐỀ NGẪU NHIÊN";
+            btnTaoDe.Click += new System.EventHandler(btnTaoDe_Click);
+
+            // Tab 2
+            tabTuChon.Text = "Tự chọn câu hỏi"; tabTuChon.BackColor = Color.FromArgb(245, 246, 250);
+            tabTuChon.Controls.Add(dgvChonCauHoi); tabTuChon.Controls.Add(btnTaoDeThuCong);
+
+            dgvChonCauHoi.Location = new Point(0, 10); dgvChonCauHoi.Size = new Size(1190, 375);
+            dgvChonCauHoi.AllowUserToAddRows = false; dgvChonCauHoi.AllowUserToDeleteRows = false;
+            dgvChonCauHoi.RowHeadersVisible = false; dgvChonCauHoi.ColumnHeadersHeight = 40; dgvChonCauHoi.RowTemplate.Height = 35;
+            dgvChonCauHoi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvChonCauHoi.Columns.AddRange(new DataGridViewColumn[] { colChon, colMaCH, colNoiDung, colDoKho, colLoai });
+            dgvChonCauHoi.CurrentCellDirtyStateChanged += new System.EventHandler(dgvChonCauHoi_CurrentCellDirtyStateChanged);
+            colChon.Name = "colChon"; colChon.HeaderText = "Chọn"; colChon.FillWeight = 8;
+            colMaCH.Name = "colMaCH"; colMaCH.HeaderText = "Mã CH"; colMaCH.FillWeight = 12; colMaCH.ReadOnly = true;
+            colNoiDung.Name = "colNoiDung"; colNoiDung.HeaderText = "Nội dung"; colNoiDung.FillWeight = 54; colNoiDung.ReadOnly = true;
+            colDoKho.Name = "colDoKho"; colDoKho.HeaderText = "Độ khó"; colDoKho.FillWeight = 12; colDoKho.ReadOnly = true;
+            colLoai.Name = "colLoai"; colLoai.HeaderText = "Loại"; colLoai.FillWeight = 14; colLoai.ReadOnly = true;
+
+            btnTaoDeThuCong.BorderRadius = 8; btnTaoDeThuCong.FillColor = Color.FromArgb(41, 128, 185); btnTaoDeThuCong.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnTaoDeThuCong.Location = new Point(330, 395); btnTaoDeThuCong.Size = new Size(533, 55); btnTaoDeThuCong.Text = "TẠO ĐỀ TỪ CÂU ĐÃ CHỌN";
+            btnTaoDeThuCong.Click += new System.EventHandler(btnTaoDeThuCong_Click);
+
+            // Form
+            AutoScaleDimensions = new SizeF(8F, 16F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1333, 738);
+            Controls.Add(pnlMain); Controls.Add(pnlTop);
+            FormBorderStyle = FormBorderStyle.None;
+            Name = "TaoDeThi";
+            Text = "Tạo đề thi";
+            Load += new System.EventHandler(TaoDeThi_Load);
+            ((System.ComponentModel.ISupportInitialize)(dgvChonCauHoi)).EndInit();
+            ResumeLayout(false);
         }
 
         #endregion
 
-        private Guna.UI2.WinForms.Guna2Panel pnlTop;
-        private System.Windows.Forms.Label lblTitle;
-        private Guna.UI2.WinForms.Guna2Panel pnlMain;
-        private System.Windows.Forms.Label lblTieuDeThongTin;
-        private Guna.UI2.WinForms.Guna2ComboBox cboMonHoc;
-        private System.Windows.Forms.Label lblMonHoc;
-        private Guna.UI2.WinForms.Guna2TextBox txtTenDe;
-        private System.Windows.Forms.Label lblTenDe;
-        private Guna.UI2.WinForms.Guna2NumericUpDown numThoiGian;
-        private System.Windows.Forms.Label lblThoiGian;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
-        private System.Windows.Forms.Label lblTieuDeCauHoi;
-        private Guna.UI2.WinForms.Guna2NumericUpDown numDe;
-        private System.Windows.Forms.Label lblDe;
-        private Guna.UI2.WinForms.Guna2NumericUpDown numTrungBinh;
-        private System.Windows.Forms.Label lblTrungBinh;
-        private Guna.UI2.WinForms.Guna2NumericUpDown numKho;
-        private System.Windows.Forms.Label lblKho;
-        private System.Windows.Forms.Label lblSoCauHienCo;
-        private Guna.UI2.WinForms.Guna2Button btnTaoDe;
+        private Guna2Panel pnlTop, pnlMain, guna2Panel1;
+        private Label lblTitle, lblTieuDeThongTin, lblMonHoc, lblTenDe, lblThoiGian, lblTieuDeCauHoi, lblDe, lblTrungBinh, lblKho, lblSoCauHienCo;
+        private Guna2ComboBox cboMonHoc;
+        private Guna2TextBox txtTenDe;
+        private Guna2NumericUpDown numThoiGian, numDe, numTrungBinh, numKho;
+        private Guna2Button btnTaoDe, btnTaoDeThuCong;
+        private Guna2TabControl tabCheDo;
+        private TabPage tabNgauNhien, tabTuChon;
+        private Guna2DataGridView dgvChonCauHoi;
+        private DataGridViewCheckBoxColumn colChon;
+        private DataGridViewTextBoxColumn colMaCH, colNoiDung, colDoKho, colLoai;
     }
 }
