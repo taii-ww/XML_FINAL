@@ -25,6 +25,7 @@
           .thongtin { border: 1px dashed #000; padding: 10px; margin-bottom: 20px; font-weight: bold; }
           .cau-hoi { margin-bottom: 15px; page-break-inside: avoid; }
           .dap-an { margin-left: 20px; }
+          .vung-tra-loi { border-bottom: 1px dotted #000; height: 30px; margin-left: 20px; }
           @media print {
             body { margin: 0; padding: 0; }
             .page-break { page-break-before: always; }
@@ -84,11 +85,26 @@
           <xsl:otherwise>
             <p><b>Câu <xsl:value-of select="$stt"/>.</b> <xsl:value-of select="$ch/NoiDung"/></p>
             
-            <!-- Chỉ hiện đáp án A, B, C, D không có dấu tích -->
-            <div class="dap-an">A. <xsl:value-of select="$ch/DapAnA"/></div>
-            <div class="dap-an">B. <xsl:value-of select="$ch/DapAnB"/></div>
-            <div class="dap-an">C. <xsl:value-of select="$ch/DapAnC"/></div>
-            <div class="dap-an">D. <xsl:value-of select="$ch/DapAnD"/></div>
+            <xsl:choose>
+              <!-- Câu tự luận -->
+              <xsl:when test="$ch/LoaiCauHoi = 'TuLuan'">
+                <!-- 5 dòng kẻ chấm để thí sinh viết bài -->
+                <div class="vung-tra-loi"></div>
+                <div class="vung-tra-loi"></div>
+                <div class="vung-tra-loi"></div>
+                <div class="vung-tra-loi"></div>
+                <div class="vung-tra-loi"></div>
+              </xsl:when>
+
+              <!-- Trắc nghiệm (kể cả dữ liệu cũ chưa có LoaiCauHoi) -->
+              <xsl:otherwise>
+                  <!-- Chỉ hiện đáp án A, B, C, D không có dấu tích -->
+              <div class="dap-an">A. <xsl:value-of select="$ch/DapAnA"/></div>
+              <div class="dap-an">B. <xsl:value-of select="$ch/DapAnB"/></div>
+              <div class="dap-an">C. <xsl:value-of select="$ch/DapAnC"/></div>
+              <div class="dap-an">D. <xsl:value-of select="$ch/DapAnD"/></div>
+              </xsl:otherwise>
+            </xsl:choose>
           </xsl:otherwise>
         </xsl:choose>
       </div>

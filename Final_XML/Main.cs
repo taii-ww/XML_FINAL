@@ -17,7 +17,9 @@ namespace Final_XML
         private void Main_Load(object sender, EventArgs e)
         {
 
-            // Hiển thị thông tin người dùng
+            if (Session.CurrentUser == null || Session.CurrentUser.Quyen != "Admin")
+                btnQLNguoiDung.Visible = false;
+
             if (Session.CurrentUser != null)
             {
                 lblUserInfo.Text = $"Xin chào, {Session.CurrentUser.HoTen} ({Session.CurrentUser.Quyen})";
@@ -84,16 +86,18 @@ namespace Final_XML
             {
                 OpenChildForm(new DoiMatKhau());
             }
+            else if (btn == btnQLNguoiDung)
+            {
+                OpenChildForm(new QLNguoiDung());
+            }
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                Session.CurrentUser = null; // Xóa session
-                this.Hide();
-                DangNhap frmDangNhap = new DangNhap();
-                frmDangNhap.Show();
+                Session.CurrentUser = null;
+                this.Close();
             }
         }
 

@@ -16,6 +16,7 @@ namespace Final_XML.DAL
         private static CauHoi Parse(XElement el) => el == null ? null : new CauHoi
         {
             MaCauHoi = el.Element("MaCauHoi")?.Value,
+            LoaiCauHoi = el.Element("LoaiCauHoi")?.Value ?? "TracNghiem",
             NoiDung = el.Element("NoiDung")?.Value,
             DapAnA = el.Element("DapAnA")?.Value,
             DapAnB = el.Element("DapAnB")?.Value,
@@ -52,14 +53,26 @@ namespace Final_XML.DAL
             if (doc.Descendants("CauHoi").Any(x => x.Element("MaCauHoi")?.Value == ch.MaCauHoi)) throw new Exception("Mã câu hỏi đã tồn tại!");
 
             XElement newCauHoi = new XElement("CauHoi",
-                new XElement("MaCauHoi", ch.MaCauHoi), new XElement("NoiDung", ch.NoiDung),
-                new XElement("DapAnA", ch.DapAnA), new XElement("DapAnB", ch.DapAnB),
-                new XElement("DapAnC", ch.DapAnC), new XElement("DapAnD", ch.DapAnD),
-                new XElement("DapAnDung", ch.DapAnDung), new XElement("DoKho", ch.DoKho), new XElement("MaMonHoc", ch.MaMonHoc)
+                new XElement("MaCauHoi", ch.MaCauHoi),
+                new XElement("LoaiCauHoi", string.IsNullOrWhiteSpace(ch.LoaiCauHoi) ? "TracNghiem" : ch.LoaiCauHoi),
+                new XElement("NoiDung", ch.NoiDung)
             );
+
+            if (ch.LoaiCauHoi != "TuLuan")
+            {
+                newCauHoi.Add(
+                    new XElement("DapAnA", ch.DapAnA), new XElement("DapAnB", ch.DapAnB),
+                    new XElement("DapAnC", ch.DapAnC), new XElement("DapAnD", ch.DapAnD)
+                );
+            }
+
+            if (!string.IsNullOrWhiteSpace(ch.DapAnDung))
+                newCauHoi.Add(new XElement("DapAnDung", ch.DapAnDung));
+
+            newCauHoi.Add(new XElement("DoKho", ch.DoKho), new XElement("MaMonHoc", ch.MaMonHoc));
+
             doc.Root.Add(newCauHoi);
 
-            // Sửa: Kiểm tra FK trên XDocument mới
             var fkErrors = ForeignKeyChecker.CheckAll(newCauHoi: doc);
             if (fkErrors.Count > 0) throw new Exception("Dữ liệu vi phạm khóa ngoại:\n" + string.Join("\n", fkErrors));
 
@@ -76,15 +89,32 @@ namespace Final_XML.DAL
             if (currentMaMon != ch.MaMonHoc)
             {
                 var deThiDoc = XmlHelper.LoadXml("DeThi.xml");
-                if (deThiDoc != null && deThiDoc.Descendants("DeThi").Any(d => d.Element("CacCauHoi")?.Elements("MaCauHoi").Any(c => c.Value == ch.MaCauHoi) == true))
+                if (deThiDoc.Descendants("DeThi").Any(d => d.Element("CacCauHoi")?.Elements("MaCauHoi").Any(c => c.Value == ch.MaCauHoi) == true))
                     throw new Exception("Không thể đổi môn học! Câu hỏi này đang nằm trong một đề thi.");
             }
 
-            el.Element("NoiDung").Value = ch.NoiDung; el.Element("DapAnA").Value = ch.DapAnA; el.Element("DapAnB").Value = ch.DapAnB;
-            el.Element("DapAnC").Value = ch.DapAnC; el.Element("DapAnD").Value = ch.DapAnD; el.Element("DapAnDung").Value = ch.DapAnDung;
-            el.Element("DoKho").Value = ch.DoKho.ToString(); el.Element("MaMonHoc").Value = ch.MaMonHoc;
+            EnsureChildAfter(el, "LoaiCauHoi", string.IsNullOrWhiteSpace(ch.LoaiCauHoi) ? "TracNghiem" : ch.LoaiCauHoi, "MaCauHoi");
+            el.Element("NoiDung").Value = ch.NoiDung;
+            el.Element("DoKho").Value = ch.DoKho.ToString();
+            el.Element("MaMonHoc").Value = ch.MaMonHoc;
 
-            // Sửa: Kiểm tra FK trên XDocument mới
+            if (ch.LoaiCauHoi == "TuLuan")
+            {
+                el.Element("DapAnA")?.Remove();
+                el.Element("DapAnB")?.Remove();
+                el.Element("DapAnC")?.Remove();
+                el.Element("DapAnD")?.Remove();
+                SetDapAnDung(el, ch.DapAnDung);
+            }
+            else
+            {
+                EnsureChildAfter(el, "DapAnA", ch.DapAnA, "NoiDung");
+                EnsureChildAfter(el, "DapAnB", ch.DapAnB, "DapAnA");
+                EnsureChildAfter(el, "DapAnC", ch.DapAnC, "DapAnB");
+                EnsureChildAfter(el, "DapAnD", ch.DapAnD, "DapAnC");
+                SetDapAnDung(el, ch.DapAnDung);
+            }
+
             var fkErrors = ForeignKeyChecker.CheckAll(newCauHoi: doc);
             if (fkErrors.Count > 0) throw new Exception("Dữ liệu vi phạm khóa ngoại:\n" + string.Join("\n", fkErrors));
 
@@ -93,18 +123,48 @@ namespace Final_XML.DAL
 
         public static void Delete(string maCauHoi)
         {
-            // Sửa: Kiểm tra phân quyền
             if (!NguoiDungDAL.CanDelete(Session.CurrentUser))
                 throw new Exception("Bạn không có quyền xóa câu hỏi!");
 
             var deThiDoc = XmlHelper.LoadXml("DeThi.xml");
-            if (deThiDoc == null) throw new Exception("Không thể đọc DeThi.xml để kiểm tra ràng buộc.");
             if (deThiDoc.Descendants("DeThi").Any(d => d.Element("CacCauHoi")?.Elements("MaCauHoi").Any(c => c.Value == maCauHoi) == true))
                 throw new Exception("Không thể xóa! Câu hỏi này đang được sử dụng trong một đề thi.");
 
             var doc = XmlHelper.LoadXml(FileName);
             var el = doc.Descendants("CauHoi").FirstOrDefault(x => x.Element("MaCauHoi")?.Value == maCauHoi);
             if (el != null) { el.Remove(); XmlHelper.SaveXml(doc, FileName); }
+        }
+
+        private static void EnsureChildAfter(XElement parent, string name, string value, string afterName)
+        {
+            var node = parent.Element(name);
+            if (node != null)
+            {
+                node.Value = value ?? "";
+                return;
+            }
+            var neu = new XElement(name, value ?? "");
+            var after = parent.Element(afterName);
+            if (after != null) after.AddAfterSelf(neu);
+            else parent.AddFirst(neu);
+        }
+
+        private static void SetDapAnDung(XElement el, string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                el.Element("DapAnDung")?.Remove();
+                return;
+            }
+            var node = el.Element("DapAnDung");
+            if (node != null)
+            {
+                node.Value = value;
+                return;
+            }
+            var before = el.Element("DoKho");
+            if (before != null) before.AddBeforeSelf(new XElement("DapAnDung", value));
+            else el.Add(new XElement("DapAnDung", value));
         }
     }
 }

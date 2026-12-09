@@ -19,10 +19,23 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="LoaiCauHoiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TracNghiem"/>
+      <xs:enumeration value="TuLuan"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="NoiDungDapAnType">
     <xs:restriction base="xs:string">
       <xs:minLength value="1"/>
       <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DapAnDungType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -39,6 +52,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="LoaiCauHoi" type="LoaiCauHoiType"/>
               <xs:element name="NoiDung">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -47,11 +61,11 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="DapAnA" type="NoiDungDapAnType"/>
-              <xs:element name="DapAnB" type="NoiDungDapAnType"/>
-              <xs:element name="DapAnC" type="NoiDungDapAnType"/>
-              <xs:element name="DapAnD" type="NoiDungDapAnType"/>
-              <xs:element name="DapAnDung" type="DapAnType"/>
+              <xs:element name="DapAnA" type="NoiDungDapAnType" minOccurs="0"/>
+              <xs:element name="DapAnB" type="NoiDungDapAnType" minOccurs="0"/>
+              <xs:element name="DapAnC" type="NoiDungDapAnType" minOccurs="0"/>
+              <xs:element name="DapAnD" type="NoiDungDapAnType" minOccurs="0"/>
+              <xs:element name="DapAnDung" type="DapAnDungType" minOccurs="0"/>
               <xs:element name="DoKho" type="DoKhoType"/>
               <xs:element name="MaMonHoc">
                 <xs:simpleType>
@@ -66,7 +80,6 @@
       </xs:sequence>
     </xs:complexType>
 
-    <!-- Khóa chính: MaCauHoi bắt buộc có và không được trùng -->
     <xs:key name="pkCauHoi">
       <xs:selector xpath="CauHoi"/>
       <xs:field xpath="MaCauHoi"/>

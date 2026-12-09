@@ -55,17 +55,9 @@ namespace Final_XML.DAL
 
             var danhSachMaCauHoi = new List<string>(); danhSachMaCauHoi.AddRange(cauDe); danhSachMaCauHoi.AddRange(cauTB); danhSachMaCauHoi.AddRange(cauKho);
 
-            var doc = XmlHelper.LoadXml(FileName);
-            var allMaDe = doc.Descendants("DeThi").Select(x => x.Element("MaDeThi")?.Value).ToList();
-            int maxId = 0;
-            foreach (var ma in allMaDe) if (ma != null && ma.StartsWith("DT") && int.TryParse(ma.Substring(2), out int id) && id > maxId) maxId = id;
-
-            int newId = maxId + 1;
-            if (newId > 999) throw new Exception("Đã đạt giới hạn tối đa 999 đề thi (DT999).");
-
             var deThiMoi = new DeThi
             {
-                MaDeThi = $"DT{newId:D3}",
+                MaDeThi = SinhMaDeThiMoi(),
                 TenDeThi = tenDeThi,
                 MaMonHoc = maMonHoc,
                 NguoiTao = nguoiTao, // Đã lấy từ session
@@ -76,6 +68,20 @@ namespace Final_XML.DAL
 
             Insert(deThiMoi);
             return deThiMoi;
+        }
+
+        public static string SinhMaDeThiMoi()
+        {
+            var doc = XmlHelper.LoadXml(FileName);
+            int maxId = 0;
+            foreach (var ma in doc.Descendants("DeThi").Select(x => x.Element("MaDeThi")?.Value))
+            {
+                if (ma != null && ma.StartsWith("DT") && int.TryParse(ma.Substring(2), out int id) && id > maxId)
+                    maxId = id;
+            }
+            if (maxId + 1 > 999)
+                throw new Exception("Đã đạt giới hạn tối đa 999 đề thi (DT999).");
+            return $"DT{maxId + 1:D3}";
         }
 
         public static void Insert(DeThi dt)
